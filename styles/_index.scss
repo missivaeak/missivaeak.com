@@ -1,0 +1,19 @@
+/**
+ * Starting point for sass files
+ */
+
+@import "./base";
+@import "./typography";
+@import "./form";
+
+@import "./views/main";
+@import "./views/project";
+
+@import "./components/modal";
+@import "./components/loading-spinner";
+@import "./components/header";
+@import "./components/text-box";
+@import "./components/graphic-bg";
+@import "./components/footer";
+
+@import "./responsive";

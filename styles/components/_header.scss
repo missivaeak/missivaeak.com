@@ -1,0 +1,143 @@
+/**
+ * Header component style
+ */
+
+@use '../vars';
+
+@mixin title() {
+  font-family: 'Kumbh Sans', sans-serif;
+  margin: 0;
+  display: inline;
+  // position: relative;
+  white-space: nowrap;
+}
+
+@mixin title-left() {
+  @include title();
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-shadow: 1px 2px 3px #0005;
+  padding-right: vars.$magic-number * 0.42;
+  text-align: right;
+  color: vars.$title-primary-text-colour;
+  line-height: 1.2;
+}
+
+@mixin title-right() {
+  @include title();
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 3px #0007;
+  line-height: 1.2;
+}
+
+@mixin line() {
+  position: absolute;
+}
+
+@mixin line-vertical() {
+  @include line();
+  height: 100%;
+  width: vars.$magic-number * 0.1225;
+}
+
+@mixin line-horisontal() {
+  @include line();
+  width: 100%;
+  height: vars.$magic-number * 0.1225;
+}
+
+.header {
+  // grid-row: 2;
+  // grid-column: 1 / span vars.$main-columns;
+  display: flex;
+  flex-flow: row nowrap;
+  margin: 0 5px vars.$header-space-under 5px;
+  height: vars.$header-height;
+
+  #left-title-container,
+  #right-title-container {
+    width: 50%;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    position: relative;
+  }
+
+  #right-title,
+  #left-title {
+    height: 2.1rem * 2 * 1.2;
+    display: flex;
+    position: relative;
+  }
+
+  #right-title {
+    flex-flow: row nowrap;
+    justify-content: start;
+  }
+
+  #left-title {
+    flex-flow: column nowrap;
+    justify-content: start;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #title-name {
+    @include title-left();
+    align-self: end;
+  }
+
+  #title-title {
+    @include title-left();
+    align-self: end;
+    // text-overflow: clip;
+    // overflow: hidden;
+    position: relative;
+  }
+
+  #title-portfolio {
+    @include title-right();
+    padding-left: vars.$magic-number * 0.32;
+    color: vars.$title-secondary-text-colour;
+    align-self: center;
+  }
+
+  #title-route {
+    @include title-right();
+    text-align: right;
+    color: vars.$title-primary-text-colour;
+    align-self: center;
+    padding-right: vars.$magic-number * 0.45;
+    position: absolute;
+    right: -100%;
+  }
+
+  #red-solid {
+    @include line-vertical();
+    left: 0;
+    top: 0;
+    background: vars.$title-primary-line-colour;
+  }
+
+  #red-gradient {
+    @include line-horisontal();
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, vars.$title-primary-line-colour 0%, #0000 100%);
+  }
+
+  #white-solid {
+    @include line-vertical();
+    right: 0;
+    bottom: 0;
+    background-color: vars.$title-secondary-line-colour;
+  }
+
+  #white-gradient {
+    @include line-horisontal();
+    top: 0;
+    right: 0;
+    background: linear-gradient(270deg, vars.$title-secondary-line-colour 0%, #0000 100%);
+  }
+}

@@ -1,0 +1,145 @@
+/**
+ * Small text box component style
+ */
+
+@use '../vars';
+
+@mixin line($h-coord, $h-origin, $v-coord, $v-origin, $length, $colour, $direction) {
+    @if $direction == $h-origin {
+        #{$h-origin}: $h-coord - $length;
+    } @else {
+        #{$h-origin}: $h-coord;
+    }
+
+    @if $direction == $v-origin {
+        #{$v-origin}: $v-coord - $length;
+    } @else {
+        #{$v-origin}: $v-coord;
+    }
+
+    $translateX: 0;
+    $translateY: 0;
+
+    @if $h-origin == right {
+        $translateX: 5px;
+    } @else if $h-origin == left {
+        $translateX: -5px;
+    }
+    
+    @if $v-origin == bottom {
+        $translateY: 5px;
+    } @else if $v-origin == top {
+        $translateY: -5px;
+    }
+
+    transform: translate($translateX, $translateY);
+
+    @if $direction == top or $direction == bottom {
+        width: 10px;
+        height: $length;
+    } @else {
+        width: $length;
+        height: 10px;
+    }
+
+    $gradient-angle: 90deg;
+
+    @if $direction == left {
+        $gradient-angle: 270deg;
+    } @else if $direction == bottom {
+        $gradient-angle: 180deg;
+    } @else if $direction == top {
+        $gradient-angle: 0deg;
+    }
+
+    background: linear-gradient($gradient-angle, $colour 15%, #0000 100%);
+}
+
+@mixin square($h-coord, $h-origin, $v-coord, $v-origin, $colour) {
+    #{$h-origin}: $h-coord;
+    #{$v-origin}: $v-coord;
+    
+    $translateX: 0;
+    $translateY: 0;
+
+    @if $h-origin == right {
+        $translateX: 50%;
+    } @else {
+        $translateX: -50%;
+    }
+
+    @if $v-origin == bottom {
+        $translateY: 50%;
+    } @else {
+        $translateY: -50%;
+    }
+
+    transform: translate($translateX, $translateY) rotate(45deg);
+
+    background-color: $colour;
+}
+
+.bg-graphic-bottom,
+.bg-graphic-top {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bg-graphic-bottom {
+    bottom: 0;
+
+    .graphic-line-1 { @include line(0px, left, 150px, bottom, 2000px, vars.$body-graphic-colour-1, right) }
+    .graphic-line-2 { @include line(5px, left, 5px, bottom, 500px, vars.$body-graphic-colour-2, top) }
+    .graphic-line-3 { @include line(210px, left, 5px, bottom, 210px, vars.$body-graphic-colour-1, top) }
+    .graphic-line-4 { @include line(145px, left, 550px, bottom, 550px, vars.$body-graphic-colour-3, bottom) }
+    .graphic-line-5 { @include line(101px, left, 350px, bottom, 100px, vars.$body-graphic-colour-1, left) }
+    .graphic-line-6 { @include line(100px, left, 350px, bottom, 350px, vars.$body-graphic-colour-1, bottom) }
+    .graphic-line-7 { @include line(100px, left, 350px, bottom, 1600px, vars.$body-graphic-colour-1, right) }
+    .graphic-line-8 { @include line(145px, left, 550px, bottom, 750px, vars.$body-graphic-colour-3, right) }
+    .graphic-line-9 { @include line(5px, left, 5px, bottom, 250px, vars.$body-graphic-colour-2, right) }
+
+    .graphic-square-1 { @include square(5px, left, 5px, bottom, vars.$body-graphic-colour-2) }
+    .graphic-square-2 { @include square(210px, left, 0px, bottom, vars.$body-graphic-colour-1) }
+    .graphic-square-3 { @include square(0px, left, 150px, bottom, vars.$body-graphic-colour-1) }
+    .graphic-square-4 { @include square(100px, left, 350px, bottom, vars.$body-graphic-colour-1) }
+    .graphic-square-5 { @include square(145px, left, 550px, bottom, vars.$body-graphic-colour-3) }
+}
+
+.bg-graphic-top {
+    top: 0;
+
+    .graphic-line-1 { @include line(5px, right, 5px, top, 300px, vars.$body-graphic-colour-2, left) }
+    .graphic-line-2 { @include line(5px, right, 5px, top, 500px, vars.$body-graphic-colour-2, bottom) }
+    .graphic-line-3 { @include line(250px, right, 90px, top, 250px, vars.$body-graphic-colour-1, right) }
+    .graphic-line-4 { @include line(60px, right, 0px, top, 400px, vars.$body-graphic-colour-3, bottom) }
+    .graphic-line-5 { @include line(250px, right, 90px, top, 1200px, vars.$body-graphic-colour-1, left) }
+    .graphic-line-6 { @include line(250px, right, 90px, top, 300px, vars.$body-graphic-colour-1, bottom) }
+    .graphic-line-7 { @include line(180px, right, 400px, top, 400px, vars.$body-graphic-colour-1, top) }
+    .graphic-line-8 { @include line(180px, right, 400px, top, 180px, vars.$body-graphic-colour-1, right) }
+
+    .graphic-square-1 { @include square(5px, right, 5px, top, vars.$body-graphic-colour-2) }
+    .graphic-square-2 { @include square(60px, right, 0px, top, vars.$body-graphic-colour-3) }
+    .graphic-square-3 { @include square(250px, right, 90px, top, vars.$body-graphic-colour-1) }
+    .graphic-square-4 { @include square(180px, right, 400px, top, vars.$body-graphic-colour-1) }
+}
+
+.graphic-square,
+.graphic-line {
+    position: absolute;
+}
+
+.graphic-square {
+    width: 40px;
+    height: 40px;
+    // background-color: #000;
+    // transform-origin: center center;
+}
+
+.graphic-line {
+    width: 10px;
+    height: 200px;
+    background-color: #000;
+}

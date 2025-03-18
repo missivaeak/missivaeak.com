@@ -1,0 +1,30 @@
+/**
+ * Small text box component style
+ */
+
+@use '../vars';
+
+.text-box-xs {
+    // padding: 0 vars.$magic-number;
+    grid-column-end: span 3;
+}
+
+.text-box-s {
+    // padding: 0 vars.$magic-number;
+    grid-column-end: span 3;
+}
+
+.text-box-m {
+    // padding: 0 vars.$magic-number;
+    grid-column-end: span 5;
+}
+
+.text-box-l {
+    // padding: 0 vars.$magic-number;
+    grid-column-end: span 9;
+}
+
+.text-box-xl {
+    // padding: 0 vars.$magic-number;
+    grid-column-end: span 11;
+}

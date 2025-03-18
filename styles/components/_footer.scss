@@ -1,0 +1,24 @@
+/**
+ * Footer component style
+ */
+
+@use '../vars';
+
+.footer {
+    background: vars.$main-background-fallback;
+    height: vars.$footer-height;
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    padding: 0 5px;
+    // grid-column: 1 / span 13;
+    // grid-row: 5 / span 1;
+
+    p {
+        color: #ddd;
+        letter-spacing: 2px;
+        font-size: 1rem;
+        padding: 0 0.5rem;
+    }
+}
