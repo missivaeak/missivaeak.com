@@ -2,7 +2,7 @@
  * Welcome view style
  */
 
-@use '../vars';
+@use "../vars";
 
 main {
   width: max(min(vars.$main-width, 100vw), vars.$main-min-width);
@@ -15,36 +15,7 @@ main {
 
   display: flex;
   flex-flow: column nowrap;
-
-  /**
-   * This monstrosity makes sure the size of the main view
-   * and the gap and the number of columns evens out
-   */
-  // grid-template-columns: repeat(
-  //   vars.$main-columns,
-  //   calc(
-  //     (vars.$main-width / vars.$main-columns) -
-  //     (
-  //       vars.$main-grid-gap *
-  //       (vars.$main-columns - 1) /
-  //       vars.$main-columns
-  //     )
-  //   )
-  // );
-  // grid-auto-rows: vars.$main-grid-row;
   gap: vars.$main-gap;
-
-  /**
-   * first two rows size
-   * sets the space above the header and the header
-   */
-  // grid-template-rows: 
-  //   vars.$header-space-above
-  //   vars.$header-height
-  //   vars.$magic-number
-  //   1fr
-  //   vars.$footer-height;
-  // grid-template-rows: 0;
 
   .main-body {
     flex-grow: 1;

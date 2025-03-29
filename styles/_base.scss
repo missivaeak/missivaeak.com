@@ -2,7 +2,7 @@
  * Base rules
  */
 
-@use 'vars';
+@use "vars";
 
 body {
   background: vars.$body-background;
@@ -28,4 +28,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.link-like {
+  cursor: pointer;
+  user-select: none;
 }

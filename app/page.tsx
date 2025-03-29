@@ -5,6 +5,9 @@ import { useLanguageStore } from "@/store/store";
 import Link from "next/link";
 import { useMemo } from "react";
 
+const projectsUrl = "/projects";
+const myEmail = "mailto:adamesbj@gmail.com";
+
 export default function RootPage() {
   const language = useLanguageStore((state) => state.language);
   const content = useMemo(() => {
@@ -17,13 +20,12 @@ export default function RootPage() {
               Welcome to my portfolio, my name is Adam Esbjörnsson. I am
               currently studying Web Programming at Blekinge Institute of
               Technology and will graduate June 9. My{" "}
-              <Link href="/projects">earlier projects</Link> are hobby projects
-              or projects from my time studying.
+              <Link href={projectsUrl}>earlier projects</Link> are hobby
+              projects or projects from my time studying.
             </p>
             <p>
-              Get in touch through my{" "}
-              <a href="mailto:adamesbj@gmail.com">e-mail</a> if you have any
-              questions at all.
+              Get in touch through my <a href={myEmail}>e-mail</a> if you have
+              any questions at all.
             </p>
             <p style={{ textAlign: "right" }}>Regards, Adam Esbjörnsson</p>
           </>
@@ -37,13 +39,12 @@ export default function RootPage() {
               Mitt namn är Adam Esbjörnsson, välkommen till min portfolio. Jag
               studerar i nuläget Webbprogrammering på Blekinge Tekniska Högskola
               och är färdig den 9:e juni. Mina{" "}
-              <Link href="/projects">tidigare projekt</Link> är hobbyprojekt
+              <Link href={projectsUrl}>tidigare projekt</Link> är hobbyprojekt
               eller projekt från min utbildning.
             </p>
 
             <p>
-              Hör av dig på min <a href="mailto:adamesbj@gmail.com">e-post</a>{" "}
-              med frågor.
+              Hör av dig på min <a href={myEmail}>e-post</a> med frågor.
             </p>
 
             <p style={{ textAlign: "right" }}>

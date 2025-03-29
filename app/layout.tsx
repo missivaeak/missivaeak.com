@@ -8,6 +8,7 @@ import { GraphicBgTop } from "@/components/GraphicBgTop";
 import { GraphicBgBottom } from "@/components/GraphicBgBottom";
 import { useCallback } from "react";
 import LanguageToggle from "@/components/LanguageToggle";
+import Modal from "@/components/Modal";
 
 const kumbhSans = Kumbh_Sans({
   variable: "--font-kumbh-sans",
@@ -48,6 +49,7 @@ export default function RootLayout({
             <Footer content="Copyright 2024 Adam Esbjörnsson" />
           </main>
         </div>
+        <Modal />
       </body>
     </html>
   );

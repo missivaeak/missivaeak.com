@@ -8,7 +8,10 @@ export default function LanguageToggle() {
 
   return (
     <div className="lang-toggle">
-      <a style={{ cursor: "pointer" }} onClick={languageToggle}>
+      <a
+        style={{ cursor: "pointer", userSelect: "none" }}
+        onClick={languageToggle}
+      >
         {language === "sv" ? "English" : "Svenska"}
       </a>
     </div>
