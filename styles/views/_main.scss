@@ -19,7 +19,7 @@ main {
 
   .main-body {
     flex-grow: 1;
-    padding: 0 vars.$magic-number * 1;
+    margin: 0 vars.$magic-number * 1;
   }
 
   .lang-toggle {

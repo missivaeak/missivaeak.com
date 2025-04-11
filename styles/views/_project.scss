@@ -9,6 +9,7 @@
   grid-row: 4;
   display: flex;
   flex-flow: column nowrap;
+  overflow-x: hidden;
 
   .project-gradient-top,
   .project-gradient-bottom {
@@ -67,18 +68,22 @@
   }
 
   .project-body {
-    white-space: pre;
     overflow-x: hidden;
-
-    flex-grow: 1;
     margin: vars.$magic-number * 0.5 0;
+    display: flex;
+    flex-flow: row nowrap;
+    width: 100%;
+    // width: 180%;
   }
 
   .project-body-wrapper {
-    display: inline-flex;
+    display: flex;
     flex-flow: row nowrap;
     column-gap: 5px;
-    white-space: initial;
+    flex-grow: 1;
+    // display: none;
+    // This is the default value when shown
+    // display: flex
 
     .half-width {
       width: 50%;
@@ -101,4 +106,37 @@
       }
     }
   }
+
+  .project-transition-enter {
+    opacity: 0;
+  }
+  .project-transition-enter-active {
+    opacity: 1;
+    transition: opacity 200ms;
+  }
+  .project-transition-exit {
+    opacity: 1;
+  }
+  .project-transition-exit-active {
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+}
+
+.test-t-enter {
+  opacity: 0;
+}
+
+.test-t-enter-active {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.test-t-exit {
+  opacity: 1;
+}
+
+.test-t-exit-active {
+  opacity: 0;
+  transition: opacity 200ms;
 }

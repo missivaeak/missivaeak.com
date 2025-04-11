@@ -14,10 +14,10 @@ import { useGSAP } from "@gsap/react";
 import { Flip } from "gsap/Flip";
 import gsap from "gsap";
 import { clearInlineStyle, wait } from "@/utils/utils";
-import collapseHeader from "./animation/collapseHeader";
-import uncollapseHeader from "./animation/uncollapseHeader";
-import setupUncollapseHeader from "./animation/setupUncollapseHeader";
-import swapRouteTitle from "./animation/swapRouteTitle";
+import collapseHeader from "./animation/header/collapseHeader";
+import uncollapseHeader from "./animation/header/uncollapseHeader";
+import setupUncollapseHeader from "./animation/header/setupUncollapseHeader";
+import swapRouteTitle from "./animation/header/swapRouteTitle";
 
 const beat = 0.3;
 

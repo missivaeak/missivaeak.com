@@ -1,5 +1,5 @@
 import { clearInlineStyle } from "@/utils/utils";
-import { Containers, Targets } from "../Header";
+import { Containers, Targets } from "../../Header";
 
 export default function setupUncollapseHeader(
   targets: Targets,

@@ -1,9 +1,13 @@
 "use client";
 import { useLanguageStore, useModalStore } from "@/store/store";
 import { getFullsizeImageUrl } from "@/utils/utils";
-import { MouseEvent, useCallback, useMemo } from "react";
+import { MouseEvent, RefObject, useCallback, useMemo } from "react";
 
-export default function Survey() {
+type Props = {
+  ref?: RefObject<HTMLDivElement | null>;
+};
+
+export default function Survey({ ref }: Props) {
   const language = useLanguageStore((state) => state.language);
   const body = useMemo(() => {
     switch (language) {
@@ -56,7 +60,7 @@ export default function Survey() {
   );
 
   return (
-    <div className="project-body-wrapper">
+    <div className="project-body-wrapper" ref={ref}>
       <div className="half-width">{body}</div>
 
       <div className="half-width images">

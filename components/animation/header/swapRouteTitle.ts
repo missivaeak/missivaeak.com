@@ -1,5 +1,5 @@
 import { Language } from "@/store/store";
-import { Targets } from "../Header";
+import { Targets } from "../../Header";
 import { toEnglish, toSwedish, wait } from '@/utils/utils';
 import { Flip } from 'gsap/Flip';
 

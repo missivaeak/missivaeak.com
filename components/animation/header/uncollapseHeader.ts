@@ -1,5 +1,5 @@
 import { wait } from "@/utils/utils";
-import { Containers, Targets } from "../Header";
+import { Containers, Targets } from "../../Header";
 import { Language } from "@/store/store";
 import { Flip } from "gsap/Flip";
 
