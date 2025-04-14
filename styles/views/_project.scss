@@ -67,23 +67,23 @@
     }
   }
 
-  .project-body {
+  .project-body-wrapper {
     overflow-x: hidden;
-    margin: vars.$magic-number * 0.5 0;
-    display: flex;
-    flex-flow: row nowrap;
     width: 100%;
-    // width: 180%;
   }
 
-  .project-body-wrapper {
+  .project-body {
+    margin: vars.$magic-number * 0.5 0;
+    width: 200%;
     display: flex;
     flex-flow: row nowrap;
+  }
+
+  .project-item {
+    display: flex;
     column-gap: 5px;
-    flex-grow: 1;
-    // display: none;
-    // This is the default value when shown
-    // display: flex
+    width: 50%;
+    transition-timing-function: ease-in;
 
     .half-width {
       width: 50%;
@@ -106,37 +106,45 @@
       }
     }
   }
-
-  .project-transition-enter {
-    opacity: 0;
-  }
-  .project-transition-enter-active {
-    opacity: 1;
-    transition: opacity 200ms;
-  }
-  .project-transition-exit {
-    opacity: 1;
-  }
-  .project-transition-exit-active {
-    opacity: 0;
-    transition: opacity 200ms;
-  }
 }
 
-.test-t-enter {
-  opacity: 0;
+.scroll-left-enter {
+  transform: translateX(-100%);
 }
 
-.test-t-enter-active {
-  opacity: 0;
-  transition: opacity 200ms;
+.scroll-left-enter-active {
+  transform: translateX(0%);
+  transition: transform vars.$project-transition-duration;
 }
 
-.test-t-exit {
-  opacity: 1;
+.scroll-left-exit {
+  transform: translateX(0%);
 }
 
-.test-t-exit-active {
-  opacity: 0;
-  transition: opacity 200ms;
+.scroll-left-exit-active {
+  transform: translateX(-100%);
+  transition: transform vars.$project-transition-duration;
+}
+
+.scroll-right-enter {
+  transform: translateX(0%);
+}
+
+.scroll-right-enter-active {
+  transform: translateX(-100%);
+  transition: transform vars.$project-transition-duration;
+}
+
+.scroll-right-exit {
+  transform: translateX(-100%);
+}
+
+.scroll-right-exit-active {
+  transform: translateX(0%);
+  transition: transform vars.$project-transition-duration;
+}
+
+.scroll-left-enter-done,
+.scroll-right-enter-done {
+  transform: translateX(0%);
 }

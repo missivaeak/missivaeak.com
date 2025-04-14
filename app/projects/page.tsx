@@ -7,6 +7,7 @@ import {
   PropsWithChildren,
   RefObject,
   useCallback,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -14,7 +15,8 @@ import MieVs from "./MieVs";
 import Scooter from "./Scooter";
 import Survey from "./Survey";
 import { CSSTransition } from "react-transition-group";
-import Scrollable from "./Scrollable";
+import Scrollable, { ScrollableSignal } from "./Scrollable";
+import { useGSAP } from "@gsap/react";
 
 type Props = {
   params: Promise<Record<string, string>>;
@@ -27,7 +29,8 @@ type ProjectProps = {
 type Project = {
   key: string;
   title: string;
-  element: JSX.Element;
+  ref: RefObject<HTMLDivElement | null>;
+  signaller: (signal: ScrollableSignal) => void;
 };
 
 export type AnimationDispatch = {
@@ -38,22 +41,30 @@ export type AnimationDispatch = {
 
 export default function ProjectPage({ params }: Props) {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
-  const projectRef = useRef<HTMLDivElement>(null);
+  const mieVsRef = useRef<HTMLDivElement>(null)
+  const scooterRef = useRef<HTMLDivElement>(null)
+  const surveyRef = useRef<HTMLDivElement>(null)
+  const [mieVsSignal, setMieVsSignal] = useState<ScrollableSignal>("in-left");
+  const [scooterSignal, setScooterSignal] = useState<ScrollableSignal>("out-right");
+  const [surveySignal, setSurveySignal] = useState<ScrollableSignal>("out-right");
   const projects: Project[] = [
     {
       key: "mie-vs",
       title: "mie-vs",
-      element: <MieVs />,
+      ref: mieVsRef,
+      signaller: setMieVsSignal
     },
     {
       key: "scooter",
       title: "best scooter",
-      element: <Scooter />,
+      ref: scooterRef,
+      signaller: setScooterSignal
     },
     {
       key: "survey",
       title: "slippedseemings.com",
-      element: <Survey />,
+      ref: surveyRef,
+      signaller: setSurveySignal
     },
   ];
   const [project, setProject] = useState<Project>(projects[0]);
@@ -75,53 +86,26 @@ export default function ProjectPage({ params }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
-  const animateTitle = useCallback(
-    (dispatch: AnimationDispatch, title: string) => {},
-    []
-  );
+  useEffect(() => {
+    setDispatch(null);
+    
+    if (!dispatch) return;
+  
+    switch (dispatch.from) {
+      case "left": {
+        dispatch.current.signaller("out-right");
+        dispatch.next.signaller("in-left");
+        break;
+      }
 
-  // useGSAP(
-  //   () => {
-  //     setDispatch(null);
-  //     const body = bodyRef.current;
-  //     const title = titleRef.current;
-  //     if (!dispatch || !body || !title) return;
-
-  //     scrollBody(dispatch, body);
-  //     // animateTitle(dispatch);
-  //     // use dispatch to animate
-  //   },
-  //   { dependencies: [dispatch] }
-  // );
-
-  // useEffect(() => {
-  //   for (const p of projects) {
-  //     const element = p.ref.current;
-  //     if (!element) continue;
-
-  //     if (p.key === project.key) {
-  //       element.style.display = "flex";
-  //     }
-  //   }
-  // }, []);
-
-  // for (const project of projects) {
-  //   project.ref = useRef(null);
-  //   project.content = cloneElement(project.content, { ref: project.ref });
-  // }
-  const [testIn, setTestIn] = useState(true);
-  const testRef = useRef(null);
-  const [leftNode, setLeftNode] = useState(project.element);
-  const [rightNode, setRightNode] = useState(<></>);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-
-  const Left = useCallback(
-    ({ ref }: { ref: RefObject<HTMLDivElement | null> }) => {
-      return <div ref={ref}>{leftNode}</div>;
-    },
-    [leftNode]
-  );
+      case "right": {
+        dispatch.current.signaller("out-left");
+        dispatch.next.signaller("in-right");
+        break;
+      }
+    }
+      
+  }, [dispatch])
 
   return (
     <>
@@ -143,25 +127,15 @@ export default function ProjectPage({ params }: Props) {
             </a>
           </div>
         </div>
-
+        
         <div className="project-gradient-top"></div>
 
-        <div className="project-body" ref={bodyRef}>
-          <Scrollable mounted={testIn} ref={leftRef} direction="left">
-            <MieVs ref={leftRef} />
-          </Scrollable>
-          {/* <CSSTransition in timeout={500} classNames="project-transition">
-            <project.component ref={projectRef} />
-          </CSSTransition> */}
-          {/* <CSSTransition
-            nodeRef={leftRef}
-            in={testIn}
-            timeout={200}
-            classNames="scroll-left"
-          >
-            <Left ref={leftRef} />
-          </CSSTransition> */}
-          <button onClick={() => setTestIn(false)}>TEST</button>
+        <div className="project-body-wrapper">
+          <div className="project-body" ref={bodyRef}>
+            <Scrollable signal={mieVsSignal} component={MieVs} />
+            <Scrollable signal={scooterSignal} component={Scooter} />
+            <Scrollable signal={surveySignal} component={Survey} />
+          </div>
         </div>
 
         <div className="project-gradient-bottom"></div>

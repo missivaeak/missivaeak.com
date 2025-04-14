@@ -1,13 +1,12 @@
 "use client";
 import { useLanguageStore, useModalStore } from "@/store/store";
 import { getFullsizeImageUrl } from "@/utils/utils";
-import { MouseEvent, RefObject, useCallback, useMemo } from "react";
+import { MouseEvent, useCallback, useMemo } from "react";
+import { ScrollableElementProps } from "./Scrollable";
 
-type Props = {
-  ref?: RefObject<HTMLDivElement | null>;
-};
+type Props = {};
 
-export default function MieVs({ ref }: Props) {
+export default function Survey({ ref, style }: Props & ScrollableElementProps) {
   const language = useLanguageStore((state) => state.language);
   const body = useMemo(() => {
     switch (language) {
@@ -63,7 +62,7 @@ export default function MieVs({ ref }: Props) {
   );
 
   return (
-    <div className="project-body-wrapper" ref={ref}>
+    <div className="project-item" ref={ref} style={style}>
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
