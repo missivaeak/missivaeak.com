@@ -4,33 +4,26 @@ import { useLanguageStore } from "@/store/store";
 import { modulo } from "@/utils/utils";
 import {
   JSX,
-  PropsWithChildren,
   RefObject,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import MieVs from "./MieVs";
 import Scooter from "./Scooter";
 import Survey from "./Survey";
-import { CSSTransition } from "react-transition-group";
-import Scrollable, { ScrollableSignal } from "./Scrollable";
-import { useGSAP } from "@gsap/react";
+import Scrollable, { ScrollableElement, ScrollableElementProps, ScrollableSignal } from "./Scrollable";
 
-type Props = {
-  params: Promise<Record<string, string>>;
-};
-
-type ProjectProps = {
-  ref: RefObject<HTMLDivElement | null>;
-};
+type Props = {};
 
 type Project = {
   key: string;
   title: string;
-  ref: RefObject<HTMLDivElement | null>;
+  component: ScrollableElement;
   signaller: (signal: ScrollableSignal) => void;
+  signal: ScrollableSignal;
 };
 
 export type AnimationDispatch = {
@@ -39,34 +32,38 @@ export type AnimationDispatch = {
   from: "right" | "left";
 };
 
-export default function ProjectPage({ params }: Props) {
+function withTitle(title: string) {
+  return ({ref, style}: ScrollableElementProps) => <h3 ref={ref} style={style}>{title}</h3>;
+}
+
+export default function ProjectPage({}: Props) {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
-  const mieVsRef = useRef<HTMLDivElement>(null)
-  const scooterRef = useRef<HTMLDivElement>(null)
-  const surveyRef = useRef<HTMLDivElement>(null)
   const [mieVsSignal, setMieVsSignal] = useState<ScrollableSignal>("in-left");
   const [scooterSignal, setScooterSignal] = useState<ScrollableSignal>("out-right");
   const [surveySignal, setSurveySignal] = useState<ScrollableSignal>("out-right");
-  const projects: Project[] = [
+  const projects: Project[] = useMemo(() => [
     {
       key: "mie-vs",
       title: "mie-vs",
-      ref: mieVsRef,
-      signaller: setMieVsSignal
+      component: MieVs,
+      signaller: setMieVsSignal,
+      signal: mieVsSignal
     },
     {
       key: "scooter",
       title: "best scooter",
-      ref: scooterRef,
-      signaller: setScooterSignal
+      component: Scooter,
+      signaller: setScooterSignal,
+      signal: scooterSignal
     },
     {
       key: "survey",
       title: "slippedseemings.com",
-      ref: surveyRef,
-      signaller: setSurveySignal
+      component: Survey,
+      signaller: setSurveySignal,
+      signal: surveySignal
     },
-  ];
+  ], [mieVsSignal, scooterSignal, surveySignal]);
   const [project, setProject] = useState<Project>(projects[0]);
   const navigateProject = useCallback(
     (offset: number) => {
@@ -83,8 +80,6 @@ export default function ProjectPage({ params }: Props) {
     [project]
   );
   const language = useLanguageStore((state) => state.language);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setDispatch(null);
@@ -117,8 +112,10 @@ export default function ProjectPage({ params }: Props) {
             </a>
           </div>
 
-          <div className="project-header-title" ref={titleRef}>
-            <h3>{project.title}</h3>
+          <div className="project-header-title">
+            {projects.map((project, index) => 
+              <Scrollable key={index} signal={project.signal} component={withTitle(project.title)} />
+            )}
           </div>
 
           <div className="project-header-next">
@@ -131,7 +128,7 @@ export default function ProjectPage({ params }: Props) {
         <div className="project-gradient-top"></div>
 
         <div className="project-body-wrapper">
-          <div className="project-body" ref={bodyRef}>
+          <div className="project-body">
             <Scrollable signal={mieVsSignal} component={MieVs} />
             <Scrollable signal={scooterSignal} component={Scooter} />
             <Scrollable signal={surveySignal} component={Survey} />
