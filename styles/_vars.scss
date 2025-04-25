@@ -2,7 +2,7 @@
  * Variables for the app
  */
 
-@use 'sass:color';
+@use "sass:color";
 
 $line-height: 2;
 $base-font-size: 1.4rem;
@@ -59,7 +59,9 @@ $footer-height: $magic-number;
 $divider-colour: var(--divider-colour);
 
 $project-transition-duration: 300ms;
-$project-transition-ease: cubic-bezier(0.87, 0, 0.13, 1);
+// $project-transition-ease: cubic-bezier(0.87, 0, 0.13, 1);
+$project-transition-ease-out: cubic-bezier(0.5, 1, 0.89, 1);
+$project-transition-ease-in: cubic-bezier(0.11, 0, 0.5, 0);
 
 // #bed27f
 
@@ -68,7 +70,13 @@ html:not(.dark) {
   --accent-colour: #6b0e2d;
   --body-background: #e7faf6;
   --main-background-fallback: #87b956;
-  --main-background: linear-gradient(180deg, #87b956 10%, #80d2c4 35%, #f592c2 65%, #af83d1 90%);
+  --main-background: linear-gradient(
+    180deg,
+    #87b956 10%,
+    #80d2c4 35%,
+    #f592c2 65%,
+    #af83d1 90%
+  );
   --box-background: #f0f8ff;
   --box-background-alt: color.scale(var(--box-background), $alpha: -40%);
   --text-colour-body: #000;

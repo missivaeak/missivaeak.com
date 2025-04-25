@@ -1,7 +1,7 @@
 /**
  * Responsiveness style
  */
-@use 'vars';
+@use "vars";
 
 @media only screen and (max-width: 740px) {
   .header {
@@ -12,7 +12,7 @@
     #right-title-container,
     #left-title-container {
       width: 100%;
-      height: vars.$header-height
+      height: vars.$header-height;
     }
 
     #right-title-container {
@@ -39,7 +39,7 @@
 }
 
 @media only screen and (max-width: 620px) {
-  .project .project-body-wrapper {
+  .project .project-body-item {
     flex-direction: column;
     row-gap: vars.$magic-number;
 
@@ -59,18 +59,13 @@
 }
 
 @media only screen and (max-width: 500px) {
-  .project .project-body-wrapper .images {
+  .project .project-body-item .images {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
   }
 
-  .project-header-prev,
-  .project-header-next {
-    transform: translateY(30%)
-  }
-
-  .project-header-title {
-    transform: translateY(-40%)
+  .project .project-header {
+    height: vars.$h3-font-size * vars.$line-height * 2;
   }
 
   html {

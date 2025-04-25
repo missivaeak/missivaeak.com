@@ -1,11 +1,23 @@
-import { CSSProperties, JSX, PropsWithChildren, RefObject, useMemo, useRef } from "react";
+import {
+  CSSProperties,
+  JSX,
+  PropsWithChildren,
+  RefObject,
+  useMemo,
+  useRef,
+} from "react";
 import { CSSTransition } from "react-transition-group";
 
-export type ScrollableSignal =  "in-left" | "out-left" |"in-right" | "out-right" | "unmounted";
+export type ScrollableSignal =
+  | "in-left"
+  | "out-left"
+  | "in-right"
+  | "out-right"
+  | "unmounted";
 export type ScrollableElementProps = {
   ref: RefObject<HTMLDivElement | null>;
   style: CSSProperties;
-}
+};
 export type ScrollableElement = (props: ScrollableElementProps) => JSX.Element;
 
 type Props = {
@@ -15,12 +27,12 @@ type Props = {
 
 export default function Scrollable({
   component,
-  signal
+  signal,
 }: PropsWithChildren<Props>) {
   const mounted = useMemo(() => {
-    return ["in-left", "in-right"].includes(signal)
-  }, [signal])
-  const direction = useMemo(() => signal.split("-")[1], [signal])
+    return ["in-left", "in-right"].includes(signal);
+  }, [signal]);
+  const direction = useMemo(() => signal.split("-")[1], [signal]);
   const nodeRef = useRef<HTMLDivElement>(null);
   const Component = component;
   const order = useMemo(() => {
@@ -29,9 +41,25 @@ export default function Scrollable({
     }
 
     return 1;
-  }, [signal])
+  }, [signal]);
 
-  if (signal === "unmounted") return null;
+  if (signal === "unmounted") {
+    console.log("unmounted");
+    return (
+      <CSSTransition
+        nodeRef={nodeRef}
+        in={false}
+        timeout={0}
+        classNames=""
+        mountOnEnter={true}
+        unmountOnExit={true}
+        exit={false}
+        enter={false}
+      >
+        <Component ref={nodeRef} style={{ order: 3 }} />
+      </CSSTransition>
+    );
+  }
 
   return (
     <CSSTransition
@@ -42,7 +70,7 @@ export default function Scrollable({
       mountOnEnter={true}
       unmountOnExit={true}
     >
-      <Component ref={nodeRef} style={{order}}/>
+      <Component ref={nodeRef} style={{ order }} />
     </CSSTransition>
   );
 }

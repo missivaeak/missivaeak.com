@@ -14,7 +14,11 @@ import {
 import MieVs from "./MieVs";
 import Scooter from "./Scooter";
 import Survey from "./Survey";
-import Scrollable, { ScrollableElement, ScrollableElementProps, ScrollableSignal } from "./Scrollable";
+import Scrollable, {
+  ScrollableElement,
+  ScrollableElementProps,
+  ScrollableSignal,
+} from "./Scrollable";
 
 type Props = {};
 
@@ -33,41 +37,50 @@ export type AnimationDispatch = {
 };
 
 function withTitle(title: string) {
-  return ({ref, style}: ScrollableElementProps) => <h3 ref={ref} style={style}>{title}</h3>;
+  return ({ ref, style }: ScrollableElementProps) => (
+    <h3 className="project-header-title-item" ref={ref} style={style}>
+      {title}
+    </h3>
+  );
 }
 
 export default function ProjectPage({}: Props) {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
   const [mieVsSignal, setMieVsSignal] = useState<ScrollableSignal>("in-left");
-  const [scooterSignal, setScooterSignal] = useState<ScrollableSignal>("out-right");
-  const [surveySignal, setSurveySignal] = useState<ScrollableSignal>("out-right");
-  const projects: Project[] = useMemo(() => [
-    {
-      key: "mie-vs",
-      title: "mie-vs",
-      component: MieVs,
-      signaller: setMieVsSignal,
-      signal: mieVsSignal
-    },
-    {
-      key: "scooter",
-      title: "best scooter",
-      component: Scooter,
-      signaller: setScooterSignal,
-      signal: scooterSignal
-    },
-    {
-      key: "survey",
-      title: "slippedseemings.com",
-      component: Survey,
-      signaller: setSurveySignal,
-      signal: surveySignal
-    },
-  ], [mieVsSignal, scooterSignal, surveySignal]);
+  const [scooterSignal, setScooterSignal] =
+    useState<ScrollableSignal>("out-right");
+  const [surveySignal, setSurveySignal] =
+    useState<ScrollableSignal>("out-right");
+  const projects: Project[] = useMemo(
+    () => [
+      {
+        key: "mie-vs",
+        title: "mie-vs",
+        component: MieVs,
+        signaller: setMieVsSignal,
+        signal: mieVsSignal,
+      },
+      {
+        key: "scooter",
+        title: "best scooter",
+        component: Scooter,
+        signaller: setScooterSignal,
+        signal: scooterSignal,
+      },
+      {
+        key: "survey",
+        title: "slippedseemings.com",
+        component: Survey,
+        signaller: setSurveySignal,
+        signal: surveySignal,
+      },
+    ],
+    [mieVsSignal, scooterSignal, surveySignal]
+  );
   const [project, setProject] = useState<Project>(projects[0]);
   const navigateProject = useCallback(
     (offset: number) => {
-      const i = projects.findIndex((p) => p.key === project?.key);
+      const i = projects.findIndex((p) => p.key === project.key);
       const nextI = modulo(i + offset, projects.length);
 
       setProject(projects[nextI]);
@@ -83,9 +96,15 @@ export default function ProjectPage({}: Props) {
 
   useEffect(() => {
     setDispatch(null);
-    
+
     if (!dispatch) return;
-  
+
+    for (const project of projects) {
+      if (![dispatch.current.key, dispatch.next.key].includes(project.key)) {
+        project.signaller("unmounted");
+      }
+    }
+
     switch (dispatch.from) {
       case "left": {
         dispatch.current.signaller("out-right");
@@ -99,8 +118,7 @@ export default function ProjectPage({}: Props) {
         break;
       }
     }
-      
-  }, [dispatch])
+  }, [dispatch]);
 
   return (
     <>
@@ -112,10 +130,18 @@ export default function ProjectPage({}: Props) {
             </a>
           </div>
 
-          <div className="project-header-title">
-            {projects.map((project, index) => 
-              <Scrollable key={index} signal={project.signal} component={withTitle(project.title)} />
-            )}
+          <div className="project-header-title-wrapper">
+            <div className="project-header-title">
+              {projects.map((project) => {
+                return (
+                  <Scrollable
+                    key={project.key}
+                    signal={project.signal}
+                    component={withTitle(project.title)}
+                  />
+                );
+              })}
+            </div>
           </div>
 
           <div className="project-header-next">
@@ -124,14 +150,20 @@ export default function ProjectPage({}: Props) {
             </a>
           </div>
         </div>
-        
+
         <div className="project-gradient-top"></div>
 
         <div className="project-body-wrapper">
           <div className="project-body">
-            <Scrollable signal={mieVsSignal} component={MieVs} />
-            <Scrollable signal={scooterSignal} component={Scooter} />
-            <Scrollable signal={surveySignal} component={Survey} />
+            {projects.map((project) => {
+              return (
+                <Scrollable
+                  key={project.key}
+                  signal={project.signal}
+                  component={project.component}
+                />
+              );
+            })}
           </div>
         </div>
 

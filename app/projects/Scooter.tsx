@@ -51,7 +51,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
         );
       }
     }
-  }, []);
+  }, [language]);
   const updateModal = useModalStore((state) => state.updateContent);
   const imageToModal = useCallback(
     (event: MouseEvent) => {
@@ -64,7 +64,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
   );
 
   return (
-    <div className="project-item" ref={ref} style={style}>
+    <div className="project-body-item" ref={ref} style={style}>
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
