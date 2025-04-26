@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Josefin_Sans, Kumbh_Sans } from "next/font/google";
-import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import "../styles/_index.scss";
+import "@/styles/_index.scss";
 import { GraphicBgTop } from "@/components/GraphicBgTop";
 import { GraphicBgBottom } from "@/components/GraphicBgBottom";
-import { useCallback } from "react";
 import LanguageToggle from "@/components/LanguageToggle";
 import Modal from "@/components/Modal";
+import { PropsWithChildren } from "react";
 
 const kumbhSans = Kumbh_Sans({
   variable: "--font-kumbh-sans",
@@ -24,11 +23,7 @@ export const metadata: Metadata = {
   title: "Adam Esbjörnsson . Portfolio",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en">
       <body

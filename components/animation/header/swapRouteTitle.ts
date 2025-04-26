@@ -8,7 +8,7 @@ export default async function swapRouteTitle(targets: Targets, toName: string, o
     const {
       titleRoute
     } = targets;
-  
+
     /**
      * Step one of animation.
      * Scroll out route title

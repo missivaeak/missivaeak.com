@@ -4,7 +4,7 @@ import { Language } from "@/store/store";
 import { Flip } from "gsap/Flip";
 import gsap from 'gsap';
 
-export default async function collapseHeader(targets: Targets, containers: Containers, options: { beat: number, paddingLeft: string, paddingRight: string, language: Language }) {
+export default async function collapseHeader(targets: Targets, containers: Containers, options: { beat: number, paddingLeft: string, paddingRight: string, language: Language, routeTitle: string }) {
   let state: Flip.FlipState;
   
   // Normalise elements
@@ -84,9 +84,8 @@ export default async function collapseHeader(targets: Targets, containers: Conta
    * Relocate portfolio title.
    */
   const primaryColour = getComputedStyle(titleName).color;
-  const localisedRouteTitle = options.language === "en" ? "Projects" : "Projekt";
-
-  titleRoute.innerText = localisedRouteTitle;
+  
+  titleRoute.innerText = options.routeTitle;
 
   state = Flip.getState(Object.values(targets), {
     props: "paddingRight,paddingLeft",

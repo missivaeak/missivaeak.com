@@ -48,6 +48,14 @@ const pages = new Map<string, Page>([
       titleEn: "Projects",
     },
   ],
+  [
+    "/webgpu",
+    {
+      route: "/webgpu",
+      titleSv: "WebGPU",
+      titleEn: "WebGPU",
+    },
+  ],
 ]);
 
 type TargetKeys =
@@ -153,8 +161,10 @@ export default function Header() {
       )
         return;
 
+      const title = language === "en" ? toPage?.titleEn : toPage?.titleSv ?? "";
+
       if (fromPage.route === "/") {
-        collapse();
+        collapse(title);
       }
 
       if (toPage?.route === "/") {
@@ -162,13 +172,13 @@ export default function Header() {
       }
 
       if (toPage?.route !== "/" && fromPage?.route !== "/") {
-        swapTitle(language === "en" ? toPage?.titleEn : toPage?.titleSv ?? "");
+        swapTitle(title);
       }
 
       setFromRoute(toRoute);
     },
     {
-      dependencies: [toRoute, pages],
+      dependencies: [fromRoute, toRoute, pages, language],
     }
   );
 
@@ -185,18 +195,22 @@ export default function Header() {
     { dependencies: [language, page, fromLanguage] }
   );
 
-  const collapse = useCallback(async () => {
-    const targets = getTargets();
-    const containers = getContainers();
-    if (!targets || !containers) return;
+  const collapse = useCallback(
+    async (routeTitle: string) => {
+      const targets = getTargets();
+      const containers = getContainers();
+      if (!targets || !containers) return;
 
-    await collapseHeader(targets, containers, {
-      beat,
-      paddingLeft,
-      paddingRight,
-      language,
-    });
-  }, [paddingLeft, paddingRight, language, getTargets, getContainers]);
+      await collapseHeader(targets, containers, {
+        beat,
+        paddingLeft,
+        paddingRight,
+        language,
+        routeTitle,
+      });
+    },
+    [paddingLeft, paddingRight, language, getTargets, getContainers]
+  );
 
   const uncollapse = useCallback(() => {
     const targets = getTargets();
