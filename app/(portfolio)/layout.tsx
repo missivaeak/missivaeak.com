@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Josefin_Sans, Kumbh_Sans } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import "@/styles/_index.scss";
-import { GraphicBgTop } from "@/components/GraphicBgTop";
-import { GraphicBgBottom } from "@/components/GraphicBgBottom";
-import LanguageToggle from "@/components/LanguageToggle";
-import Modal from "@/components/Modal";
+import Header from "@/portfolio/components/Header";
+import Footer from "@/portfolio/components/Footer";
+import "@/portfolio/styles/_index.scss";
+import { GraphicBgTop } from "@/portfolio/components/GraphicBgTop";
+import { GraphicBgBottom } from "@/portfolio/components/GraphicBgBottom";
+import LanguageToggle from "@/portfolio/components/LanguageToggle";
+import Modal from "@/portfolio/components/Modal";
 import { PropsWithChildren } from "react";
 
 const kumbhSans = Kumbh_Sans({
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
 
             <div className="main-body">{children}</div>
 
-            <Footer content="Copyright 2024 Adam Esbjörnsson" />
+            <Footer content="Copyright 2025 Adam Esbjörnsson" />
           </main>
         </div>
         <Modal />

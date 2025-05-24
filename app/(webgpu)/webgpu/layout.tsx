@@ -1,7 +1,6 @@
-import Header from "@/components/Header";
 import { Josefin_Sans, Kumbh_Sans } from "next/font/google";
 import { PropsWithChildren } from "react";
-import "@/styles/_index.scss";
+import "@/webgpu/styles/_index.scss";
 
 const kumbhSans = Kumbh_Sans({
   variable: "--font-kumbh-sans",
@@ -19,10 +18,13 @@ export default function WebGpuLayout({ children }: PropsWithChildren) {
       <body
         className={`${kumbhSans.variable} ${josefinSans.variable} antialiased`}
       >
-        <main style={{ width: "100%" }}>
-          <Header />
-          {children}
-        </main>
+        <header>
+          <h1>WebGPU Prototype</h1>
+        </header>
+        <main id="main">{children}</main>
+        <footer>
+          <a href="/">↼ Portfolio</a>
+        </footer>
       </body>
     </html>
   );

@@ -19,6 +19,7 @@ import Scrollable, {
   ScrollableElementProps,
   ScrollableSignal,
 } from "./Scrollable";
+import WebGPU from "./WebGPU";
 
 type Props = {};
 
@@ -46,7 +47,7 @@ function withTitle(title: string) {
 
 export default function ProjectPage({}: Props) {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
-  const [mieVsSignal, setMieVsSignal] = useState<ScrollableSignal>("in-left");
+  const [webgpuSignal, setWebgpuSignal] = useState<ScrollableSignal>("in-left");
   const [scooterSignal, setScooterSignal] =
     useState<ScrollableSignal>("out-right");
   const [surveySignal, setSurveySignal] =
@@ -54,11 +55,11 @@ export default function ProjectPage({}: Props) {
   const projects: Project[] = useMemo(
     () => [
       {
-        key: "mie-vs",
-        title: "mie-vs",
-        component: MieVs,
-        signaller: setMieVsSignal,
-        signal: mieVsSignal,
+        key: "webgpu",
+        title: "webgpu",
+        component: WebGPU,
+        signaller: setWebgpuSignal,
+        signal: webgpuSignal,
       },
       {
         key: "scooter",
@@ -75,7 +76,7 @@ export default function ProjectPage({}: Props) {
         signal: surveySignal,
       },
     ],
-    [mieVsSignal, scooterSignal, surveySignal]
+    [webgpuSignal, scooterSignal, surveySignal]
   );
   const [project, setProject] = useState<Project>(projects[0]);
   const navigateProject = useCallback(

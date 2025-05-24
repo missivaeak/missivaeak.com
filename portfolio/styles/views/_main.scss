@@ -1,0 +1,35 @@
+/**
+ * Welcome view style
+ */
+
+@use "../vars";
+
+main {
+  width: max(min(vars.$main-width, 100vw), vars.$main-min-width);
+  min-height: 100vh;
+  background: vars.$main-background-fallback;
+  box-shadow: vars.$main-shadow;
+  overflow-x: hidden;
+  overflow-y: visible;
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: vars.$main-gap;
+
+  .main-body {
+    flex-grow: 1;
+    margin: 0 vars.$magic-number * 1;
+  }
+
+  .lang-toggle {
+    margin: 0 5px;
+    height: vars.$header-space-above;
+    display: flex;
+    justify-content: end;
+  }
+}
+
+.main-body {
+  display: flex;
+  flex-flow: column nowrap;
+}

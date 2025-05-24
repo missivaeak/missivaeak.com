@@ -15,12 +15,13 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
           <>
             <p>
               Mock system for a fictitious electrical scooter business, created
-              in a group of four for the university programme.
+              in a group of four for the university programme at Blekinge
+              Institute of Technology.
             </p>
             <p>
-              REST API, WebSocket and script in Express+Typescript. Web GUI in
-              React and mobile app in ReactNative. Simulation by Docker och
-              NodeJS.
+              Frontend website in React and mobile app in ReactNative. Backend
+              REST API and WebSocket in NodeJS. Simulation was made through
+              scripted bot ran i Docker containers.
             </p>
             <p>
               <a href="https://github.com/orgs/best-scooter/repositories">
@@ -35,12 +36,13 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
           <>
             <p>
               Imitationsystem till ett påhittat elsparkcykelföretag, byggt i en
-              grupp om fyra personer inom utbildningen.
+              fyra personer stop grupp som en del av utbildningen på Blekinge
+              Tekniska Högskola.
             </p>
             <p>
-              REST API, WebSocket och script i Express+Typescript. Webb-GUI i
-              React och mobil-app i ReactNative. Simulering med hjälp av Docker
-              och NodeJS.
+              Frontend webbsida i React och mobil-app i ReactNative. Backend
+              with REST API and WebSocket i NodeJS. Simulering genomfördes av
+              scriptade bottar i Docker.
             </p>
             <p>
               <a href="https://github.com/orgs/best-scooter/repositories">

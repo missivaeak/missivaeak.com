@@ -14,16 +14,19 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
         return (
           <>
             <p>
-              A survey for a Ph.D., built to specification and to be sent out
-              later this year. Currently in development.
+              This project is a survey for a Ph.D which was held during 2024 and
+              2025. I built the site in close collaboration with the doctoral
+              student. As long as the site is up it can be found at{" "}
+              <a href="https://www.slippedseemings.com/">slippedseemings.com</a>
+              .
             </p>
             <p>
-              The system is built with postgreSQL, Express, VueJS and NodeJS.
+              On top of designing and programming the site I also was
+              responsible for hosting and supporting it.
             </p>
             <p>
-              <a href="https://www.github.com/missivaeak/ergodic-survey">
-                GitHub
-              </a>
+              Frontend built with VueJS and backend with PostgreSQL and NodeJS.
+              Hosted on a VPS with pm2.
             </p>
           </>
         );
@@ -32,15 +35,19 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
         return (
           <>
             <p>
-              En enkätundersökning för en doktorsavhandling, byggd enligt
-              specifikation och kommer skickas ut för svarsinsamling senare i
-              år.
+              Detta projekt är enkätundersökning för en doktorsavhandling som
+              genomfördes under 2024 och 2025. Jag byggde den i tätt samarbete
+              med doktoranden. Så länge sidan är uppe kan den hittas på{" "}
+              <a href="https://www.slippedseemings.com/">slippedseemings.com</a>
+              .
             </p>
-            <p>Systemet är byggt i postgreSQL, Express, VueJS och NodeJS.</p>
             <p>
-              <a href="https://www.github.com/missivaeak/ergodic-survey">
-                GitHub
-              </a>
+              Utöver design och programmering så hostade jag även sidan samt
+              ansvarade för support under dess löptid.
+            </p>
+            <p>
+              Frontend byggd med VueJS och backend med PostgreSQL och NodeJS.
+              Hostad på en VPS med pm2.
             </p>
           </>
         );
@@ -63,10 +70,10 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
-        <img src="/img/thumbnail/survey1.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/survey2.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/survey3.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/survey4.jpg" onClick={imageToModal} />
+        <img src="/img/thumbnail/survey2-1.png" onClick={imageToModal} />
+        <img src="/img/thumbnail/survey2-2.png" onClick={imageToModal} />
+        <img src="/img/thumbnail/survey2-3.png" onClick={imageToModal} />
+        <img src="/img/thumbnail/survey2-4.png" onClick={imageToModal} />
       </div>
     </div>
   );
