@@ -2,11 +2,9 @@
 
 import CallToAction from "@/portfolio/components/CallToAction";
 import { useLanguageStore } from "@/store/store";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { faCircleArrowRight } from "@fortawesome/free-solid-svg-icons/faCircleArrowRight";
-// import FontAwesomeIcon from '@fortawesome/fontawesome-common-types'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const projectsUrl = "/projects";
@@ -30,7 +28,7 @@ export default function RootPage() {
 
             <p style={{ textAlign: "end" }}>
               I'm trained as a web developer at Blekinge Institude of Technology
-              and I'm currently working as a fullstack-developer at{" "}
+              and I'm currently working as a fullstack developer at{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
