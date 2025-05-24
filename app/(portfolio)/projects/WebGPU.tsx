@@ -50,14 +50,14 @@ export default function WebGPU({ ref, style }: Props & ScrollableElementProps) {
 
             <p>
               Världen genereras programmatiskt från Perlinbrus och ett fåtal
-              texturer. Koll in projeketet på{" "}
+              texturer. Kolla in projeketet på{" "}
               <a href="/webgpu">missivaeak.se/webgpu</a>, prova att justera
               några av parametrarna i debug-verktyget.
             </p>
 
             <p>
               Bland annat är belysning, en våg-shader, kollision, procedurell
-              generering av välden och spelarkontroller implementerade.
+              generering av välden och spelarkontroller implementerat.
             </p>
           </>
         );
