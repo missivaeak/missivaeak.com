@@ -1,0 +1,84 @@
+/**
+ * Responsiveness style
+ */
+@use "vars";
+
+@media only screen and (max-width: 740px) {
+  .header {
+    flex-direction: column-reverse;
+    height: vars.$header-height * 2;
+    margin: 5px;
+
+    #right-title-container,
+    #left-title-container {
+      width: 100%;
+      height: vars.$header-height;
+    }
+
+    #right-title-container {
+      align-self: start;
+    }
+
+    #left-title-container {
+      align-self: end;
+    }
+  }
+
+  main .main-body {
+    padding: 0 5px;
+  }
+
+  .bg-graphic-bottom,
+  .bg-graphic-top {
+    display: none;
+  }
+
+  html {
+    font-size: 95%;
+  }
+}
+
+@media only screen and (max-width: 620px) {
+  .project .project-body-item {
+    flex-direction: column;
+    row-gap: vars.$magic-number;
+
+    .half-width {
+      width: 100%;
+    }
+
+    .images {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr;
+    }
+  }
+
+  html {
+    font-size: 90%;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .project .project-body-item .images {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .project .project-header {
+    height: vars.$h3-font-size * vars.$line-height * 2;
+  }
+
+  html {
+    font-size: 85%;
+  }
+}
+
+@media only screen and (max-width: 370px) {
+  // .header {
+  //   margin: 0;
+  // }
+
+  html {
+    font-size: 75%;
+  }
+}

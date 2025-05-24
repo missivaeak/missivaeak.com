@@ -1,0 +1,43 @@
+@use "../vars";
+
+.call-to-action {
+  align-self: center;
+  border: 2px solid #000;
+  background-color: #fff3;
+  border-radius: vars.$magic-number * 0.7;
+  height: vars.$magic-number * 1.4;
+  padding-left: vars.$magic-number * 0.5;
+  padding-right: vars.$magic-number * 0.3;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: vars.$magic-number * 0.4;
+
+  span {
+    font-size: vars.$base-font-size * 1.1;
+  }
+
+  svg {
+    font-size: vars.$base-font-size * 1.4;
+  }
+
+  * {
+    color: vars.$accent-colour;
+  }
+
+  &:hover {
+    background-color: #fff5;
+
+    * {
+      color: #000;
+    }
+  }
+
+  &:active {
+    background-color: #fff2;
+  }
+
+  &:not(:last-child) {
+    margin-bottom: vars.$magic-number;
+  }
+}
