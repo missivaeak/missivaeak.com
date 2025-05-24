@@ -26,8 +26,8 @@ export function wait(seconds: number) {
   })
 }
 
-const english = ["Portfolio", "Projects", "Next", "Previous"];
-const swedish = ["Portfolio", "Projekt", "Nästa", "Föregående"];
+const english = ["Portfolio", "Projects", "Next", "Previous", "WebGPU"];
+const swedish = ["Portfolio", "Projekt", "Nästa", "Föregående", "WebGPU"];
 
 export function toEnglish(swedish: string) {
   const index = swedish.indexOf(swedish);
