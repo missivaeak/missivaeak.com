@@ -20,6 +20,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-transition-group": "^4.4.5",
+    "uuid": "^11.1.0",
     "webgpu-utils": "^1.10.2",
     "zustand": "^5.0.3"
   },
