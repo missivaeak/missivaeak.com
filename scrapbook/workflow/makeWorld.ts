@@ -1,10 +1,6 @@
 import { Bus } from "../types/Bus";
-import { Instruction } from "../types/Instruction";
+import { Instruction, InstructionDirection } from "../types/Instruction";
 import { Item } from "../types/Item";
-
-type MakeWorldArgs = {
-  bus: Bus;
-}
 
 export default function makeWorld(bus: Bus) {
   const world = new Map<string, Item>()
@@ -21,13 +17,10 @@ export default function makeWorld(bus: Bus) {
     }
   }
   
-  const onInstruction = function(instruction: Instruction) {
-    if (instruction.type === 'add' || instruction.type === 'modify') {
+  const onInstruction = function(instruction: Instruction, direction?: InstructionDirection) {
+    if (instruction.type === 'item.add') {
       bus.emit('drawItem', instruction.item)
-      
-      if (instruction.item.persist) {
-        return world.set(instruction.item.id, instruction.item);
-      }
+      world.set(instruction.item.id, instruction.item)
     }
   }
       

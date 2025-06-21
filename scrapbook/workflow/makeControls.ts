@@ -1,6 +1,5 @@
-import { v4 } from "uuid";
 import { Bus } from "../types/Bus"
-import { getRandomColour, getRandomNiceColour, preventDefault } from "../utils";
+import { preventDefault } from "../utils";
 import makeOnAltClick from "./controls/makeOnAltClick";
 import makeOnNeutralClick from "./controls/makeOnNeutralClick";
 import makeOnKey from "./controls/makeOnKey";

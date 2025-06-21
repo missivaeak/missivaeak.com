@@ -1,6 +1,6 @@
 import { Bus } from "../types/Bus";
-import { Coordinates } from "../types/Instruction";
 import { PIXELS_PER_UNIT } from "../constants";
+import { Coordinates } from "../types/Item";
 
 export type ZoomOptions = {
   amount: number;

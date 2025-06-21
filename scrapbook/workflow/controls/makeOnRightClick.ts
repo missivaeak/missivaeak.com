@@ -6,7 +6,7 @@ export default function makeOnRightClick(bus: Bus) {
   return function onRightClick(event: MouseEvent) {
     bus.emit('withMouseToWorld', { x: event.clientX, y: event.clientY }, ({x, y}) => {
       bus.emit('instruction', {
-        type: 'add',
+        type: 'item.add',
         item: {
           id: v4(),
           persist: true,

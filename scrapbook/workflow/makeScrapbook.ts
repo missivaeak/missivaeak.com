@@ -6,6 +6,7 @@ import makeBrush from "./makeBrush";
 import makeControls from "./makeControls";
 import makeView from "./makeView";
 import makeGrid, { GridsOptions } from "./makeGrid";
+import makeSocket from "./makeSocket";
 
 export default function makeScrapbook(canvas: HTMLCanvasElement) {
   const bus: Bus = new EventEmitter();
@@ -27,6 +28,7 @@ export default function makeScrapbook(canvas: HTMLCanvasElement) {
   const controls = makeControls(bus);
   const view = makeView(bus);
   const grid = makeGrid(bus, gridOptions);
+  const socket = makeSocket(bus);
 
   bus.emit('pan', { x: canvas.width / 2, y: canvas.height / 2 });
 
@@ -35,6 +37,7 @@ export default function makeScrapbook(canvas: HTMLCanvasElement) {
   }
   
   const kill = function() {
+    socket.kill();
     context.reset();
     world.kill();
     brush.kill();

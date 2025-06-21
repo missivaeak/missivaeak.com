@@ -1,11 +1,10 @@
 import { EventEmitter } from "stream";
-import { Coordinates, Instruction } from "./Instruction";
-import { Item, ItemTransform, ItemType } from "./Item";
+import { Instruction, InstructionDirection } from "./Instruction";
+import { Coordinates, Item } from "./Item";
 import { ZoomOptions } from "../workflow/makeView";
 
 export type EventMap = {
-  externalInstruction: [Instruction];
-  instruction: [Instruction];
+  instruction: [Instruction, InstructionDirection] | [Instruction];
   drawItem: [Item];
 
   withMouseToWorld: [Coordinates, (worldCoordinates: Coordinates) => void];

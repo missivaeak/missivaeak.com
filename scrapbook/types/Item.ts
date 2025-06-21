@@ -1,4 +1,3 @@
-import { Coordinates } from "./Instruction";
 import { CircleShape, LineShape, RectangleShape } from "./Shape";
 
 export type ItemType = ['rectangle', 'image', 'text', 'line', 'circle'][number];
@@ -28,6 +27,11 @@ export type CommonItem = {
   collision?: Collision
 }
 
+export type Coordinates = {
+  x: number;
+  y: number
+};
+
 export type LineItem = {
   type: 'line';
   payload: LineShape;
@@ -37,7 +41,7 @@ export type RectangleItem = {
   type: 'rectangle';
   payload: RectangleShape;
 }
-
+1
 export type CircleItem = {
   type: 'circle';
   payload: CircleShape;
