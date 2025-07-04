@@ -48,7 +48,7 @@ export default function makeUi(bus: Bus) {
   bus.emit('withCanvas', (canvas) => {
     canvas.addEventListener('mousedown', onClick);
     canvas.addEventListener('contextmenu', preventDefault)
-    canvas.addEventListener('wheel', onWheel)
+    canvas.addEventListener('wheel', onWheel, { passive: true })
   })
   
   window.addEventListener('keydown', onKey);

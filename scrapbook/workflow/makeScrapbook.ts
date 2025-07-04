@@ -4,9 +4,16 @@ import assert from "assert";
 import makeWorld from "./makeWorld";
 import makeBrush from "./makeBrush";
 import makeControls from "./makeControls";
-import makeView from "./makeView";
+import makeView, { ZoomOptions } from "./makeView";
 import makeGrid, { GridsOptions } from "./makeGrid";
 import makeSocket from "./makeSocket";
+import { ConnectionStatus } from "../components/ConnectionStatusHUD";
+
+type MakeScrapbookProps = {
+  canvas: HTMLCanvasElement;
+  onConnectionStatus: (connectionStatus: Partial<ConnectionStatus>) => void;
+  onZoom: (zoom: ZoomOptions) => void;
+}
 
 export default function makeScrapbook(canvas: HTMLCanvasElement) {
   const bus: Bus = new EventEmitter();
@@ -22,6 +29,8 @@ export default function makeScrapbook(canvas: HTMLCanvasElement) {
   
   bus.on('withCanvas', (callback) => callback(canvas));
   bus.on('withContext', (callback) => callback(context));
+  // bus.on('connectionStatus', onConnectionStatus);
+  // bus.on('zoom', onZoom);
 
   const world = makeWorld(bus);
   const brush = makeBrush(bus);
@@ -32,9 +41,9 @@ export default function makeScrapbook(canvas: HTMLCanvasElement) {
 
   bus.emit('pan', { x: canvas.width / 2, y: canvas.height / 2 });
 
-  const refreshCanvas = function() {
-    bus.emit('canvasResized');
-  }
+  // const refreshCanvas = function() {
+  //   bus.emit('canvasResized');
+  // }
   
   const kill = function() {
     socket.kill();
@@ -46,6 +55,13 @@ export default function makeScrapbook(canvas: HTMLCanvasElement) {
     controls.kill();
     bus.removeAllListeners();
   }
+
+  // const setZoom = function(zoom: number) {
+  //   // bus.emit('withZoom', (zoom) => {
+  //   //   console.log(2);
+  //   // });
+  //   bus.emit('zoom', { amount: zoom });
+  // }
   
-  return { refreshCanvas, kill };
+  return { kill, bus };
 }

@@ -20,20 +20,34 @@ export default function makeView(bus: Bus) {
   }
 
   const onZoom = function({amount, origin}: ZoomOptions) {
-    const scalingAmount = 1 - (amount / 10);
-    const newScale = 1 / scalingAmount;
-    const originX = origin?.x ?? transform.e;
-    const originY = origin?.y ?? transform.f;
+    const currentScale = transform.a;
+    const newScale = amount / 100;
+    const scaling = newScale / currentScale;
 
-    transform.scaleSelf(newScale, newScale, 1, originX, originY);
+    if (origin) {
+      transform.scaleSelf(scaling, scaling, 1, origin.x, origin.y);
+      redraw();
 
-    redraw();
+      return;
+    }
+
+    bus.emit('withCanvas', (canvas) => {
+      const originX = ((canvas.height / 2) - transform.e) / scaling;
+      const originY = ((canvas.height / 2) - transform.f) / scaling;
+
+      transform.scaleSelf(scaling, scaling, 1, originX, originY);  
+      redraw();
+    });
+  }
+
+  const onWithZoom = function(callback: (zoomAmount: number) => void) {
+    callback(transform.a * 100);
   }
 
   const onPan = function({x, y}: Coordinates) {
     const scale = transform.a;
-    transform.translateSelf(x / scale, y / scale);
 
+    transform.translateSelf(x / scale, y / scale);
     redraw();
   }
   
@@ -64,6 +78,7 @@ export default function makeView(bus: Bus) {
     bus.off('withMouseToWorld', withMouseToWorld);
     bus.off('withMouseToView', withMouseToView);
     bus.off('withTransform', withTransform);
+    bus.off('withZoom', onWithZoom);
   }
 
   bus.on('canvasResized', redraw);
@@ -72,6 +87,7 @@ export default function makeView(bus: Bus) {
   bus.on('withMouseToWorld', withMouseToWorld);
   bus.on('withMouseToView', withMouseToView);
   bus.on('withTransform', withTransform);	
+  bus.on('withZoom', onWithZoom);
   
   return { kill };
 }

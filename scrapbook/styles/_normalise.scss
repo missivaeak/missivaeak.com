@@ -3,3 +3,20 @@
   margin: 0;
   padding: 0;
 }
+
+button {
+  border-radius: unset;
+  border: unset;
+  background-color: #e9e9ed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: #d0d0d7;
+  }
+
+  &:active {
+    background-color: #b1b1b9;
+  }
+}
