@@ -35,7 +35,7 @@ export default function makeSocket(bus: Bus) {
     socket.addEventListener('message', onMessage)
     bus.off('instruction', onInstructionOffline);
     bus.on('instruction', onInstruction);
-    bus.emit('connectionStatus', { online: true });
+    bus.emit('connectionStatusUpdated', { online: true });
     
     for (const query of hydrationQueries) {
       socket.send(JSON.stringify(query));
@@ -100,7 +100,7 @@ export default function makeSocket(bus: Bus) {
   const onClose = function(_: CloseEvent) {
     console.warn("Lost websocket connection, trying to reconnect...")
     
-    bus.emit('connectionStatus', { online: false });
+    bus.emit('connectionStatusUpdated', { online: false });
     bus.off('instruction', onInstruction);
     bus.on('instruction', onInstructionOffline);
 

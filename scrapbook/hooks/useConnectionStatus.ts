@@ -8,17 +8,17 @@ export default function useConnectionStatus(bus?: Bus) {
   
   useEffect(() => {
     if (bus) {
-      const onConnectionStatus = function(updatedConnectionStatus: Partial<ConnectionStatus>) {
+      const onConnectionStatusUpdated = function(updatedConnectionStatus: Partial<ConnectionStatus>) {
         setConnectionStatus({
           ...connectionStatus,
           ...updatedConnectionStatus,
         });
       }
 
-      bus.on('connectionStatus', onConnectionStatus);
+      bus.on('connectionStatusUpdated', onConnectionStatusUpdated);
 
       return () => {
-        bus.off('connectionStatus', onConnectionStatus)
+        bus.off('connectionStatusUpdated', onConnectionStatusUpdated)
       };
     }
   }, [bus]);

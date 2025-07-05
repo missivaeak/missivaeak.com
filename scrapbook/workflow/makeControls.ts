@@ -8,7 +8,7 @@ import makeOnWheel from "./controls/makeOnWheel";
 import makeOnShiftClick from "./controls/makeOnShiftClick";
 import makeOnCtrlClick from "./controls/makeOnCtrlClick";
 
-export default function makeUi(bus: Bus) {
+export default function makeControls(bus: Bus) {
   const onClick = function(event: MouseEvent) {
     event.preventDefault();
     switch (event.button) {

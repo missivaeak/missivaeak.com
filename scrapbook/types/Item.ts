@@ -1,6 +1,7 @@
 import { CircleShape, LineShape, RectangleShape } from "./Shape";
 
-export type ItemType = ['rectangle', 'image', 'text', 'line', 'circle'][number];
+export const itemTypes = ['rectangle', 'image', 'text', 'line', 'circle'] as const;
+export type ItemType = typeof itemTypes[number];
 
 type ItemMap = {
   rectangle: RectangleItem & CommonItem;

@@ -3,6 +3,7 @@ import { Instruction, InstructionDirection } from "./Instruction";
 import { Coordinates, Item } from "./Item";
 import { ZoomOptions } from "../workflow/makeView";
 import { ConnectionStatus } from "../components/ConnectionStatusHUD";
+import { ToolType } from "./Tools";
 
 export type EventMap = {
   instruction: [Instruction, InstructionDirection] | [Instruction];
@@ -23,7 +24,8 @@ export type EventMap = {
   zoom: [ZoomOptions];
   pan: [Coordinates];
 
-  connectionStatus: [Partial<ConnectionStatus>];
+  connectionStatusUpdated: [Partial<ConnectionStatus>];
+  toolSelected: [ToolType]
 }
 
 export type Bus = EventEmitter<EventMap>

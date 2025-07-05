@@ -1,5 +1,7 @@
+@use "vars";
+
 .tool-selector {
-  background-color: aliceblue;
+  background-color: vars.$light-colour;
   display: flex;
   flex-flow: column nowrap;
   justify-content: center;
@@ -30,4 +32,13 @@
       background-color: #d0d0d7;
     }
   }
+}
+
+.tool-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  color: vars.$dark-colour;
 }

@@ -2,8 +2,7 @@ import { ChatMessage } from "./ChatMessage";
 import { Coordinates, Item } from "./Item";
 import { Note } from "./Note";
 
-export type InstructionDirection = ["incoming", "outgoing"][number];
-export type InstructionType = [
+export const instructionTypes = [
   "item.add",
   "item.move",
   "item.remove",
@@ -13,7 +12,9 @@ export type InstructionType = [
   "note.remove",
   "chat.add",
   "query"
-][number];
+] as const;
+export type InstructionDirection = ["incoming", "outgoing"][number];
+export type InstructionType = typeof instructionTypes[number];
 
 type InstructionMap = {
   "item.add": ItemAddInstruction & { type: 'item.add' };

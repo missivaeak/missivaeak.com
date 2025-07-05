@@ -1,3 +1,5 @@
+@use "vars";
+
 .connection-status {
   background-color: aliceblue;
   display: flex;
@@ -24,7 +26,7 @@
   height: 20px;
 
   * {
-    background-color: lightgreen;
+    background-color: vars.$ok-colour;
     width: 6px;
     border-radius: 3px;
     transition: height 0.5s;
@@ -46,7 +48,7 @@
 
 .connection-status-icon.loading {
   &.loading * {
-    background-color: salmon;
+    background-color: vars.$ko-colour;
   }
 
   & :nth-child(1) {
