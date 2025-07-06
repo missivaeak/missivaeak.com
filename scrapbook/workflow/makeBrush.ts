@@ -58,7 +58,7 @@ export default function makeBrush(bus: Bus) {
         item.coordinates.y * PIXELS_PER_UNIT,
         item.payload.minorRadius * PIXELS_PER_UNIT,
         item.payload.majorRadius * PIXELS_PER_UNIT,
-        (item.payload.angle - 90) * TAU / 360,
+        (item.rotation - 90) * TAU / 360,
         0,
         360
       )

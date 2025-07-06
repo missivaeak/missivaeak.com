@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Bus } from "../types/Bus";
-import { ZoomOptions } from "../workflow/makeView";
-import { ZOOM_DEFAULT } from "../constants";
+import { Bus } from "../../types/Bus";
+import { ZoomOptions } from "../../workflow/makeView";
+import { ZOOM_DEFAULT } from "../../constants";
 
 export type ZoomControls = {
   zoom: number;

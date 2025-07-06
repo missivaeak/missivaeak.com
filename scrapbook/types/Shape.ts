@@ -1,7 +1,6 @@
 export type CircleShape = {
   majorRadius: number;
   minorRadius: number;
-  angle: number;
 }
 
 export type RectangleShape = {

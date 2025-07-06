@@ -23,14 +23,15 @@ export type Item <T extends ItemType = ItemType> = ItemMap[T];
 export type CommonItem = {
   id: string;
   coordinates: Coordinates;
+  rotation: number;
   persist?: boolean;
   colour?: string;
-  collision?: Collision
+  collision?: Collision;
 }
 
 export type Coordinates = {
   x: number;
-  y: number
+  y: number;
 };
 
 export type LineItem = {
@@ -58,9 +59,10 @@ export type TextItem = {
   payload: string;
 }
 
-type CollisionShapes = RectangleShape | CircleShape
+type CollisionShapes = RectangleShape | CircleShape;
 
 export type Collision<T extends CollisionShapes = CollisionShapes> = {
   shape: T;
-  offset: Coordinates;
+  offset?: Coordinates;
+  rotation?: number;
 }

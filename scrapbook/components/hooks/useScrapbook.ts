@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import makeScrapbook, { Dimensions } from "../workflow/makeScrapbook";
-import { ConnectionStatus } from "../components/ConnectionStatusHUD";
-import { ZoomOptions } from "../workflow/makeView";
+import makeScrapbook from "../../workflow/makeScrapbook";
+import { ConnectionStatus } from "../ConnectionStatusHUD";
 import useZoomControls, { ZoomControls } from "./useZoomControls";
-import { Bus } from "../types/Bus";
+import { Bus } from "../../types/Bus";
 import useConnectionStatus from "./useConnectionStatus";
 import useToolSelectorControls, { ToolSelectorControls } from "./useToolSelectorControls";
 

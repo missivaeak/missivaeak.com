@@ -28,8 +28,12 @@
     width: 100%;
     height: 40px;
 
+    &.active {
+      background-color: vars.$mid-colour;
+    }
+
     &:hover {
-      background-color: #d0d0d7;
+      background-color: vars.$mid-colour;
     }
   }
 }

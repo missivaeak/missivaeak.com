@@ -1,9 +1,10 @@
-import { AddInstruction, Coordinates, ModifyInstruction } from "./types/Instruction";
+import { Keybind, keybinds } from "./types/Controls";
+import { ItemAddInstruction, ItemModifyInstruction } from "./types/Instruction";
 import { Item, ItemType } from "./types/Item";
 
-export function hasItemType<T extends ItemType>(instruction: AddInstruction, itemType: T): instruction is AddInstruction<Item<T>>
-export function hasItemType<T extends ItemType>(instruction: ModifyInstruction, itemType: T): instruction is ModifyInstruction<Item<T>>
-export function hasItemType<T extends ItemType>(instruction: AddInstruction | ModifyInstruction, itemType: T): instruction is AddInstruction<Item<T>> | ModifyInstruction<Item<T>> {
+export function hasItemType<T extends ItemType>(instruction: ItemAddInstruction, itemType: T): instruction is ItemAddInstruction<Item<T>>
+export function hasItemType<T extends ItemType>(instruction: ItemModifyInstruction, itemType: T): instruction is ItemModifyInstruction<Item<T>>
+export function hasItemType<T extends ItemType>(instruction: ItemAddInstruction | ItemModifyInstruction, itemType: T): instruction is ItemAddInstruction<Item<T>> | ItemModifyInstruction<Item<T>> {
   return instruction.item.type === itemType;
 }
 
@@ -38,6 +39,11 @@ export function getRandomNiceColour() {
 
 export function preventDefault(event: Event) {
   event.preventDefault()
+}
+
+export function isKeybound(key: string): key is Keybind {
+  // @ts-expect-error
+  return keybinds.includes(key);
 }
 
 // export function canvasToWorld(coordinates: Coordinates, view: View) {

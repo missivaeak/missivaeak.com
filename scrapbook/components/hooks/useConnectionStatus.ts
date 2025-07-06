@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Bus } from "../types/Bus";
-import { ZoomOptions } from "../workflow/makeView";
-import { ConnectionStatus } from "../components/ConnectionStatusHUD";
+import { Bus } from "../../types/Bus";
+import { ConnectionStatus } from "../ConnectionStatusHUD";
 
 export default function useConnectionStatus(bus?: Bus) {
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>({ online: false, latency: 0 });

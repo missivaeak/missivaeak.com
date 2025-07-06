@@ -1,15 +1,13 @@
-import { ChangeEvent, FC, JSX, useCallback } from "react";
+import { FC } from "react";
 import ArrowCrossIcon from "./icons/ArrowCrossIcon";
 import DashedSquareIcon from "./icons/DashedSquareIcon";
 import SquareIcon from "./icons/SquareIcon";
 import CircleIcon from "./icons/CircleIcon";
 import ToolsIcon from "./icons/ToolsIcon";
 import { ToolType } from "../types/Tools";
+import { ToolSelectorControls } from "./hooks/useToolSelectorControls";
 
-type ToolSelectorProps = {
-  currentTool?: ToolType;
-  setCurrentTool?: (toolType: ToolType) => void;
-};
+type ToolSelectorProps = Partial<ToolSelectorControls>;
 
 type Tool = {
   component: FC;
@@ -27,11 +25,11 @@ export default function ToolSelector({
     },
     {
       component: CircleIcon,
-      type: "circle",
+      type: "drawCircle",
     },
     {
       component: SquareIcon,
-      type: "square",
+      type: "drawRectangle",
     },
     {
       component: ArrowCrossIcon,
@@ -47,9 +45,9 @@ export default function ToolSelector({
       {tools.map((tool, i) => (
         <button
           name={tool.type}
-          className={tool.type === currentTool ? "active" : ""}
           onClick={() => setCurrentTool?.(tool.type)}
           key={i}
+          className={tool.type === currentTool ? "active" : ""}
         >
           <tool.component />
         </button>
