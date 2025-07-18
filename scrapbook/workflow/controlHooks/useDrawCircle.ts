@@ -5,11 +5,11 @@ import { v4 } from "uuid";
 
 export default function useDrawCircle(bus: Bus) {
   const onControlDispatch: (...args: ControlDispatch) => void = function(key, controlState, event) {
-    if (!(key === 'Lmb' && controlState.tool === 'drawCircle')) {
+    if (!(key === 'Lmb' && controlState.tool === 'drawCircle' && !controlState.altPressed)) {
       return;
     }
 
-    bus.emit('withMouseToWorld', { x: event.clientX, y: event.clientY }, ({x, y}) => {
+    bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, ({x, y}) => {
       bus.emit('instruction', {
         type: 'item.add',
         item: {

@@ -12,31 +12,31 @@ export default function useToolSelectorControls(bus?: Bus) {
   const [toolSelectorControls, setToolSelectorControls] = useState<ToolSelectorControls>({ currentTool: 'none', setCurrentTool: () => {} });
   
   useEffect(() => {
-    if (bus) {
-      const onSelectedTool = function(tool: ToolType) {
-        setToolSelectorControls({
-          setCurrentTool,
-          currentTool: tool,
-        });
-      }
+    if (!bus) return;
 
-      const setCurrentTool = function(tool: ToolType) {
-        bus.emit('selectedTool', tool)
-      }
-
-      bus.emit('withSelectedTool', (tool) => {
-        setToolSelectorControls({
-          currentTool: tool,
-          setCurrentTool
-        })
+    const onSelectedTool = function(tool: ToolType) {
+      setToolSelectorControls({
+        setCurrentTool,
+        currentTool: tool,
       });
-
-      bus.on('selectedTool', onSelectedTool);
-
-      return () => {
-        bus.off('selectedTool', onSelectedTool)
-      };
     }
+
+    const setCurrentTool = function(tool: ToolType) {
+      bus.emit('selectedTool', tool)
+    }
+
+    bus.emit('withSelectedTool', (tool) => {
+      setToolSelectorControls({
+        currentTool: tool,
+        setCurrentTool
+      })
+    });
+
+    bus.on('selectedTool', onSelectedTool);
+
+    return () => {
+      bus.off('selectedTool', onSelectedTool)
+    };
   }, [bus]);
 
   return toolSelectorControls

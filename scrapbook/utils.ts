@@ -1,6 +1,6 @@
 import { Keybind, keybinds } from "./types/Controls";
 import { ItemAddInstruction, ItemModifyInstruction } from "./types/Instruction";
-import { Item, ItemType } from "./types/Item";
+import { Coordinates, Item, ItemType } from "./types/Item";
 
 export function hasItemType<T extends ItemType>(instruction: ItemAddInstruction, itemType: T): instruction is ItemAddInstruction<Item<T>>
 export function hasItemType<T extends ItemType>(instruction: ItemModifyInstruction, itemType: T): instruction is ItemModifyInstruction<Item<T>>
@@ -44,6 +44,39 @@ export function preventDefault(event: Event) {
 export function isKeybound(key: string): key is Keybind {
   // @ts-expect-error
   return keybinds.includes(key);
+}
+
+export function pointInItem(point: Coordinates, item: Item) {
+  switch (item.type) {
+    case "rectangle":
+      return pointInRectangle(point, item);
+    case "circle":
+      return pointInCircle(point, item);
+    default:
+      return false;
+  }
+}
+
+export function pointInRectangle(point: Coordinates, rectangle: Item<'rectangle'>) {
+  const left = rectangle.coordinates.x - (rectangle.payload.width / 2);
+  const right = rectangle.coordinates.x + (rectangle.payload.width / 2);
+  const bottom = rectangle.coordinates.y - (rectangle.payload.height / 2);
+  const top = rectangle.coordinates.y + (rectangle.payload.height / 2);
+
+  return point.x >= left && point.x <= right && point.y >= bottom && point.y <= top;
+}
+
+export function pointInCircle(point: Coordinates, circle: Item<'circle'>) {
+    const cos = Math.cos(circle.rotation);
+    const sin = Math.sin(circle.rotation);
+    const dx  = (point.x - circle.coordinates.x);
+    const dy  = (point.y - circle.coordinates.y);
+    const tdx = cos * dx + sin * dy;
+    const tdy = sin * dx - cos * dy;
+    const rx = circle.payload.majorRadius;
+    const ry = circle.payload.minorRadius;
+
+    return (tdx * tdx) / (rx * rx) + (tdy * tdy) / (ry * ry) <= 1;
 }
 
 // export function canvasToWorld(coordinates: Coordinates, view: View) {

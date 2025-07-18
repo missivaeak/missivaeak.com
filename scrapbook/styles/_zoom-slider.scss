@@ -32,10 +32,10 @@
     height: auto;
     flex-grow: 1;
     margin: 15px 0;
-    // appearance: none;
     background-color: vars.$light-colour;
     outline: 1px solid transparent;
     outline-offset: -1px;
+    cursor: pointer;
   }
 
   button {

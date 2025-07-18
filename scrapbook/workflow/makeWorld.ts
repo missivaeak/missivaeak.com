@@ -18,9 +18,13 @@ export default function makeWorld(bus: Bus) {
   }
   
   const onInstruction = function(instruction: Instruction, direction?: InstructionDirection) {
-    if (instruction.type === 'item.add') {
-      bus.emit('drawItem', instruction.item)
-      world.set(instruction.item.id, instruction.item)
+    switch (instruction.type) {
+      case 'item.add': 
+        world.set(instruction.item.id, instruction.item);
+        return bus.emit('drawItem', instruction.item);
+      case 'item.remove':
+        world.delete(instruction.id)
+        return bus.emit('redraw');
     }
   }
       

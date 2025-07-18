@@ -33,7 +33,7 @@ export default function makeView(bus: Bus) {
 
     bus.emit('withCanvas', (canvas) => {
       const originX = ((canvas.height / 2) - transform.e) / scaling;
-      const originY = ((canvas.height / 2) - transform.f) / scaling;
+      const originY = ((canvas.width / 2) - transform.f) / scaling;
 
       transform.scaleSelf(scaling, scaling, 1, originX, originY);  
       redraw();
@@ -72,7 +72,7 @@ export default function makeView(bus: Bus) {
   }
 
   const kill = function() {
-    bus.off('canvasResized', redraw);
+    bus.off('redraw', redraw);
     bus.off('zoom', onZoom);
     bus.off('pan', onPan);
     bus.off('withMouseToWorld', withMouseToWorld);
@@ -81,7 +81,7 @@ export default function makeView(bus: Bus) {
     bus.off('withZoom', onWithZoom);
   }
 
-  bus.on('canvasResized', redraw);
+  bus.on('redraw', redraw);
   bus.on('zoom', onZoom);
   bus.on('pan', onPan);
   bus.on('withMouseToWorld', withMouseToWorld);

@@ -38,7 +38,7 @@ export default function ToolSelector({
   ];
 
   return (
-    <div className="tool-selector">
+    <menu className="tool-selector">
       <div className="tool-label">
         <ToolsIcon />
       </div>
@@ -52,6 +52,6 @@ export default function ToolSelector({
           <tool.component />
         </button>
       ))}
-    </div>
+    </menu>
   );
 }

@@ -4,11 +4,13 @@ import { Coordinates, Item } from "./Item";
 import { ZoomOptions } from "../workflow/makeView";
 import { ConnectionStatus } from "../components/ConnectionStatusHUD";
 import { ToolType } from "./Tools";
-import { ControlDispatch, ControlState } from "./Controls";
+import { ControlDispatch, ControlState, ContextMenuDescriptor } from "./Controls";
 
 export type EventMap = {
   instruction: [Instruction, InstructionDirection] | [Instruction];
   drawItem: [Item];
+  eraseItem: [string];
+  redraw: [];
 
   withMouseToWorld: [Coordinates, (worldCoordinates: Coordinates) => void];
   withMouseToView: [Coordinates, (viewCoordinates: Coordinates) => void];
@@ -21,7 +23,6 @@ export type EventMap = {
   withTransform: [(transform: DOMMatrix) => void];
   withZoom: [(zoomAmount: number) => void];
   
-  canvasResized: [];
   zoom: [ZoomOptions];
   pan: [Coordinates];
 
@@ -31,6 +32,7 @@ export type EventMap = {
 
   withControlState: [(controlState: ControlState) => void];
   controlDispatch: ControlDispatch;
+  contextMenu: [ContextMenuDescriptor] | [null];
 }
 
 export type Bus = EventEmitter<EventMap>

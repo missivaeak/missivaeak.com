@@ -32,7 +32,7 @@ export default function ZoomSlider({ zoom, setZoom }: ZoomSliderProps) {
   );
 
   return (
-    <div className="zoom-slider">
+    <menu className="zoom-slider">
       <span className="icon">🔎︎</span>
       <input
         type="range"
@@ -48,6 +48,6 @@ export default function ZoomSlider({ zoom, setZoom }: ZoomSliderProps) {
       </datalist>
       <button onClick={() => adjustZoom(10)}>+</button>
       <button onClick={() => adjustZoom(-10)}>-</button>
-    </div>
+    </menu>
   );
 }

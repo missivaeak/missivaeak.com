@@ -7,6 +7,8 @@ import useZoom from "./controlHooks/useZoom";
 import useDrawCircle from "./controlHooks/useDrawCircle";
 import useDrawRectangle from "./controlHooks/useDrawRectangle";
 import usePan from "./controlHooks/usePan";
+import useSelect from "./controlHooks/useSelect";
+import useOpenContextMenu from "./controlHooks/useOpenContextMenu";
 
 export default function makeControls(bus: Bus) {
   const storedTool = localStorage.getItem('currentTool') ?? '';
@@ -139,7 +141,9 @@ export default function makeControls(bus: Bus) {
     usePan(bus),
     useZoom(bus),
     useDrawCircle(bus),
-    useDrawRectangle(bus)
+    useDrawRectangle(bus),
+    useSelect(bus),
+    useOpenContextMenu(bus)
   ];
 
   const kill = function() {

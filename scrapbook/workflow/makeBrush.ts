@@ -18,8 +18,8 @@ export default function makeBrush(bus: Bus) {
     bus.emit('withContext', (context) => {
         context.beginPath();
         context.rect(
-          item.coordinates.x * PIXELS_PER_UNIT,
-          item.coordinates.y * PIXELS_PER_UNIT,
+          (item.coordinates.x - (item.payload.width / 2)) * PIXELS_PER_UNIT,
+          (item.coordinates.y - (item.payload.height / 2)) * PIXELS_PER_UNIT,
           item.payload.width * PIXELS_PER_UNIT,
           item.payload.height * PIXELS_PER_UNIT,
         )

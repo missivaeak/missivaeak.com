@@ -21,11 +21,11 @@ export default function useZoom(bus: Bus) {
 
   const onControlDispatch: (...args: ControlDispatch) => void = function(key, controlState, event) {
     if (key === 'Mwu') {
-      adjustZoom(ZOOM_SENSITIVITY * -1, { x: event.clientX, y: event.clientY });
+      adjustZoom(ZOOM_SENSITIVITY * -1, { x: event.offsetX, y: event.offsetY });
     }
 
     if (key === 'Mwd') {
-      adjustZoom(ZOOM_SENSITIVITY, { x: event.clientX, y: event.clientY });
+      adjustZoom(ZOOM_SENSITIVITY, { x: event.offsetX, y: event.offsetY });
     }
   }
 

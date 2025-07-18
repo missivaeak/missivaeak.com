@@ -50,7 +50,7 @@ export default function makeScrapbook({ canvas , dimensions } : MakeScrapbookPro
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
 
-    bus.emit('canvasResized');
+    bus.emit('redraw');
   };
   
   const kill = function() {

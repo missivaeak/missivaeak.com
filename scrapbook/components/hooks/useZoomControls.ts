@@ -12,29 +12,28 @@ export default function useZoomControls(bus?: Bus) {
   const [zoomControls, setZoomControls] = useState<ZoomControls>({ zoom: ZOOM_DEFAULT, setZoom: () => {} });
   
   useEffect(() => {
-    if (bus) {
-      const onZoom = function(zoomOptions: ZoomOptions) {
-        setZoomControls({
-          setZoom,
-          zoom: zoomOptions.amount,
-        });
-      }
-
-      const setZoom = function(zoom: number) {
-        bus.emit('zoom', { amount: zoom })
-      }
-
+    if (!bus) return;
+    const onZoom = function(zoomOptions: ZoomOptions) {
       setZoomControls({
-        ...zoomControls,
-        setZoom
-      })
-
-      bus.on('zoom', onZoom);
-
-      return () => {
-        bus.off('zoom', onZoom)
-      };
+        setZoom,
+        zoom: zoomOptions.amount,
+      });
     }
+
+    const setZoom = function(zoom: number) {
+      bus.emit('zoom', { amount: zoom })
+    }
+
+    setZoomControls({
+      ...zoomControls,
+      setZoom
+    })
+
+    bus.on('zoom', onZoom);
+
+    return () => {
+      bus.off('zoom', onZoom)
+    };
   }, [bus]);
 
   return zoomControls

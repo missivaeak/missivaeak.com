@@ -5,11 +5,14 @@ import useZoomControls, { ZoomControls } from "./useZoomControls";
 import { Bus } from "../../types/Bus";
 import useConnectionStatus from "./useConnectionStatus";
 import useToolSelectorControls, { ToolSelectorControls } from "./useToolSelectorControls";
+import { ContextMenuControls } from "./useContextMenu";
+import useContextMenuControls from "./useContextMenu";
 
 type ScrapbookHook = {
   zoomControls?: ZoomControls;
   connectionStatus?: ConnectionStatus;
   toolSelectorControls?: ToolSelectorControls;
+  contextMenuControls?: ContextMenuControls;
 }
 
 export default function useScrapbook(canvas: HTMLCanvasElement | null): ScrapbookHook {
@@ -17,32 +20,33 @@ export default function useScrapbook(canvas: HTMLCanvasElement | null): Scrapboo
   const connectionStatus = useConnectionStatus(bus);
   const zoomControls = useZoomControls(bus);
   const toolSelectorControls = useToolSelectorControls(bus);
+  const contextMenuControls = useContextMenuControls(bus);
   
   useEffect(() => {
-    if (canvas) {
-      const dimensions = {
+    if (!canvas) return;
+
+    const dimensions = {
+      width: window.innerWidth,
+      height: window.innerHeight
+    }
+    const { kill, bus, resize } = makeScrapbook({ canvas, dimensions });
+    
+    const onResize = function(_: Event) {
+      resize({
         width: window.innerWidth,
         height: window.innerHeight
-      }
-      const { kill, bus, resize } = makeScrapbook({ canvas, dimensions });
-      
-      const onResize = function(_: Event) {
-        resize({
-          width: window.innerWidth,
-          height: window.innerHeight
-        });
-      }
+      });
+    }
 
-      setBus(bus)
-      window.addEventListener("resize", onResize);
+    setBus(bus)
+    window.addEventListener("resize", onResize);
 
-      /** Teardown */
-      return () => {
-        window.removeEventListener("resize", onResize);
-        kill;
-      }
+    /** Teardown */
+    return () => {
+      window.removeEventListener("resize", onResize);
+      kill;
     }
   }, [canvas])
 
-  return { connectionStatus, zoomControls, toolSelectorControls };
+  return { connectionStatus, zoomControls, toolSelectorControls, contextMenuControls };
 }
