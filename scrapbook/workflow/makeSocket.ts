@@ -1,26 +1,28 @@
-"use client";
-
 import { v4 } from "uuid";
 import { Bus } from "../types/Bus";
 import { Instruction, InstructionDirection } from "../types/Instruction";
+import { THROTTLE } from "../constants";
 
 export default function makeSocket(bus: Bus) {
   const hydrationQueries = ["item", "chat", "note"].map(query => ({ type: 'query', query }))
+  const deferredModifyInstructions = new Map<string, Instruction<'item.modify' | 'note.modify'>>();
+  const unsentInstructions = new Set<Instruction>();
   let socket: WebSocket;
 
-  const resend = setInterval(() => {
-    try {
-      const unsentInstructions: Instruction[] = JSON.parse(localStorage.getItem('unsentInstructions') ?? '[]');
+  const pulse = setInterval(() => {
+    sendUnsentInstructions();
+    sendDeferredInstructions();
+  }, THROTTLE);
 
-      for (const unsetInstruction of unsentInstructions) {
-        socket.send(JSON.stringify(unsetInstruction));
-      }
+  const sendUnsentInstructions = function() {
+    unsentInstructions.forEach((instruction) => send(instruction));
+    unsentInstructions.clear();
+  }
 
-      localStorage.removeItem('unsentInstructions');
-    } catch (e) {
-      console.error(e)
-    }
-  }, 1000);
+  const sendDeferredInstructions = function() {
+    deferredModifyInstructions.forEach((instruction) => send(instruction));
+    deferredModifyInstructions.clear();
+  };
   
   const connect = function() {
     const socket = new WebSocket('ws://localhost:8080')
@@ -46,7 +48,7 @@ export default function makeSocket(bus: Bus) {
     let payload: Instruction;
     
     try {
-      payload = JSON.parse(await message.data);
+      payload = JSON.parse(await message.data) as Instruction;
     } catch (outerError) {
       console.warn('Unrecognised websocket message, interpret as error message:', message.data)
 
@@ -70,26 +72,33 @@ export default function makeSocket(bus: Bus) {
   }
 
   const onInstructionOffline = function(instruction: Instruction, direction?: InstructionDirection) {
-    if (direction !== "incoming") {
-      const unsent: Instruction[] = JSON.parse(localStorage.getItem('unsentInstructions') ?? '[]');
-      unsent.push(instruction);
-      localStorage.setItem('unsentInstructions', JSON.stringify(unsent));
-    }
+    if (direction === "incoming") return;
+
+    unsentInstructions.add(instruction);
   };
 
   const onInstruction = function(instruction: Instruction, direction?: InstructionDirection) {
-    if (direction !== "incoming") {
-      try {
-        socket.send(JSON.stringify(instruction));
-      } catch (e) {
-        console.error("Error sending instruction to websocket server:", e);
-        onInstructionOffline(instruction, direction);
-      }
+    if (direction === "incoming") return;
+    
+    switch (instruction.type) {
+      case 'item.modify':
+        return deferredModifyInstructions.set(instruction.id, instruction);
+      default:
+        return send(instruction);
+    }
+  }
+
+  const send = function(instruction: Instruction, direction?: InstructionDirection) {
+    try {
+      socket.send(JSON.stringify(instruction));
+    } catch (e) {
+      console.error("Error sending instruction to websocket server:", e);
+      onInstructionOffline(instruction, direction);
     }
   }
 
   const kill = function() {
-    clearInterval(resend);
+    clearInterval(pulse);
     bus.off('instruction', onInstruction);
     socket.removeEventListener('message', onMessage);
     socket.removeEventListener('open', onOpen); 

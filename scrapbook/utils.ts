@@ -42,7 +42,6 @@ export function preventDefault(event: Event) {
 }
 
 export function isKeybound(key: string): key is Keybind {
-  // @ts-expect-error
   return keybinds.includes(key);
 }
 
@@ -78,20 +77,3 @@ export function pointInCircle(point: Coordinates, circle: Item<'circle'>) {
 
     return (tdx * tdx) / (rx * rx) + (tdy * tdy) / (ry * ry) <= 1;
 }
-
-// export function canvasToWorld(coordinates: Coordinates, view: View) {
-  
-// }
-
-// export function worldToCanvas(coordinates: Coordinates, view: View): Coordinates {
-//   const xWorld = coordinates.x;
-//   const yWorld = coordinates.y;
-//   const xCanvas = xWorld + (width / 2);
-//   const yCanvas = xWorld + (width / 2);
-
-
-
-//   return {
-//     x:
-//   }
-// }

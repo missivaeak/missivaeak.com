@@ -8,3 +8,4 @@ export const ZOOM_MAX = 190;
 export const ZOOM_DEFAULT = 100;
 export const ZOOM_SENSITIVITY = 10;
 export const TOOL_DEFAULT = 'select';
+export const THROTTLE = 100;

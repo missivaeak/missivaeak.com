@@ -25,6 +25,17 @@ export default function makeWorld(bus: Bus) {
       case 'item.remove':
         world.delete(instruction.id)
         return bus.emit('redraw');
+      case 'item.modify':
+        const item = world.get(instruction.id);
+
+        if (item) {
+          for (const [key, value] of Object.entries(instruction.item)) {
+            // @ts-expect-error
+            item[key] = value;
+          }
+        }
+
+        return bus.emit('redraw');
     }
   }
       
