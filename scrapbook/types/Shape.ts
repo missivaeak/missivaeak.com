@@ -12,4 +12,5 @@ export type LineShape = {
   angle: number;
   length: number;
   thickness?: number;
+  dashLength?: number;
 }

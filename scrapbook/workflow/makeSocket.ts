@@ -5,7 +5,7 @@ import { THROTTLE } from "../constants";
 
 export default function makeSocket(bus: Bus) {
   const hydrationQueries = ["item", "chat", "note"].map(query => ({ type: 'query', query }))
-  const deferredModifyInstructions = new Map<string, Instruction<'item.modify' | 'note.modify'>>();
+  const deferredModifyInstructions = new Map<string, Instruction<'item.modify'>>();
   const unsentInstructions = new Set<Instruction>();
   let socket: WebSocket;
 
@@ -82,11 +82,26 @@ export default function makeSocket(bus: Bus) {
     
     switch (instruction.type) {
       case 'item.modify':
-        return deferredModifyInstructions.set(instruction.id, instruction);
+        return deferredSend(instruction);
       default:
         return send(instruction);
     }
   }
+
+  const deferredSend = function(instruction: Instruction<'item.modify'>) {
+    const deferredInstruction = deferredModifyInstructions.get(instruction.id);
+
+    if (deferredInstruction) {
+      for (const [key, value] of Object.entries(deferredInstruction.item)) {
+        // @ts-expect-error
+        deferredInstruction.item[key] = value;
+      }
+
+      return;
+    }
+
+    return deferredModifyInstructions.set(instruction.id, instruction);
+  };
 
   const send = function(instruction: Instruction, direction?: InstructionDirection) {
     try {

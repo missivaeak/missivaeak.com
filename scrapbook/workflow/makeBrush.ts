@@ -3,33 +3,33 @@ import { Bus } from "../types/Bus";
 import { DEFAULT_COLOUR, PIXELS_PER_UNIT, TAU } from "../constants";
 
 export default function makeBrush(bus: Bus) {
-  const onDrawItem = function(item: Item) {
-      switch (item.type) {
-        case 'rectangle':
-          return drawRectangle(item);
-        case 'line':
-          return drawLine(item);
-        case 'circle':
-          return drawCircle(item);
-      }
+  const onDrawItem = function (item: Item) {
+    switch (item.type) {
+      case 'rectangle':
+        return drawRectangle(item);
+      case 'line':
+        return drawLine(item);
+      case 'circle':
+        return drawCircle(item);
+    }
   }
 
-  const drawRectangle = function(item: Item<'rectangle'>) {
+  const drawRectangle = function (item: Item<'rectangle'>) {
     bus.emit('withContext', (context) => {
-        context.beginPath();
-        context.rect(
-          (item.coordinates.x - (item.payload.width / 2)) * PIXELS_PER_UNIT,
-          (item.coordinates.y - (item.payload.height / 2)) * PIXELS_PER_UNIT,
-          item.payload.width * PIXELS_PER_UNIT,
-          item.payload.height * PIXELS_PER_UNIT,
-        )
-        
-        context.fillStyle = item.colour ?? DEFAULT_COLOUR;
-        context.fill();
-      })
+      context.beginPath();
+      context.rect(
+        (item.coordinates.x - (item.payload.width / 2)) * PIXELS_PER_UNIT,
+        (item.coordinates.y - (item.payload.height / 2)) * PIXELS_PER_UNIT,
+        item.payload.width * PIXELS_PER_UNIT,
+        item.payload.height * PIXELS_PER_UNIT,
+      )
+
+      context.fillStyle = item.colour ?? DEFAULT_COLOUR;
+      context.fill();
+    })
   }
 
-  const drawLine = function(item: Item<'line'>) {
+  const drawLine = function (item: Item<'line'>) {
     bus.emit('withContext', (context) => {
       const xStart = item.coordinates.x * PIXELS_PER_UNIT;
       const yStart = item.coordinates.y * PIXELS_PER_UNIT;
@@ -40,17 +40,23 @@ export default function makeBrush(bus: Bus) {
       const yEnd = yStart + (Math.sin(radians) * length);
 
       context.beginPath();
-      
+
+      if (item.payload.dashLength) {
+        context.setLineDash([item.payload.dashLength, item.payload.dashLength * 1.5]);
+      }
+
       context.moveTo(xStart, yStart);
       context.lineTo(xEnd, yEnd);
 
       context.strokeStyle = item.colour ?? DEFAULT_COLOUR;
       context.lineWidth = item.payload.thickness ?? 1;
       context.stroke();
+
+      context.setLineDash([])
     });
   }
 
-  const drawCircle = function(item: Item<'circle'>) {
+  const drawCircle = function (item: Item<'circle'>) {
     bus.emit('withContext', (context) => {
       context.beginPath()
       context.ellipse(
@@ -67,10 +73,10 @@ export default function makeBrush(bus: Bus) {
     });
   }
 
-  const kill = function() {    
+  const kill = function () {
     bus.off('drawItem', onDrawItem);
   }
-  
+
   bus.on('drawItem', onDrawItem);
 
   return { kill };

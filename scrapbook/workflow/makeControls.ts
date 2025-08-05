@@ -1,5 +1,5 @@
 import { Bus } from "../types/Bus"
-import { isKeybound, preventDefault } from "../utils";
+import { createDashedRectangle, getItemBoundingBox, isKeybound, pointInItem, preventDefault } from "../utils";
 import { TOOL_DEFAULT } from "../constants";
 import { ControlState } from "../types/Controls";
 import { isToolType, ToolType, toolTypes } from "../types/Tools";
@@ -9,6 +9,9 @@ import useDrawRectangle from "./controlHooks/useDrawRectangle";
 import usePan from "./controlHooks/usePan";
 import useSelect from "./controlHooks/useSelect";
 import useOpenContextMenu from "./controlHooks/useOpenContextMenu";
+import { Item } from "../types/Item";
+import { v4 } from "uuid";
+import useClearSelection from "./controlHooks/useClearSelection";
 
 export default function makeControls(bus: Bus) {
   const storedTool = localStorage.getItem('currentTool') ?? '';
@@ -20,10 +23,11 @@ export default function makeControls(bus: Bus) {
     shiftPressed: false,
     rmbPressed: false,
     lmbPressed: false,
-    selectedItems: []
+    selectedItems: new Set<Item>()
   };
+  const itemSelection = new Map<string, [string, string, string, string]>();
 
-  const onKeyDown = function(event: KeyboardEvent) {
+  const onKeyDown = function (event: KeyboardEvent) {
     switch (event.key) {
       case 'Shift':
         event.preventDefault();
@@ -37,12 +41,18 @@ export default function makeControls(bus: Bus) {
         event.preventDefault();
         controlState.altPressed = true;
         break;
+      default:
+        if (isKeybound(event.key)) {
+          event.preventDefault();
+          bus.emit('controlDispatch', event.key, structuredClone(controlState), event);
+        }
+        break;
     }
 
     updateCursor();
   };
 
-  const onKeyUp = function(event: KeyboardEvent) {
+  const onKeyUp = function (event: KeyboardEvent) {
     switch (event.key) {
       case 'Shift':
         event.preventDefault();
@@ -61,13 +71,11 @@ export default function makeControls(bus: Bus) {
     updateCursor();
   };
 
-  const onKeyPress = function(event: KeyboardEvent) {
-    if (isKeybound(event.key)) {
-      bus.emit('controlDispatch', event.key, structuredClone(controlState), event);
-    }
+  const onKeyPress = function (event: KeyboardEvent) {
+    event.preventDefault();
   };
 
-  const onMouseDown = function(event: MouseEvent) {
+  const onMouseDown = function (event: MouseEvent) {
     switch (event.button) {
       case 0:
         event.preventDefault();
@@ -81,10 +89,10 @@ export default function makeControls(bus: Bus) {
         break;
     }
 
-    updateCursor();
+    updateCursor(event);
   };
-  
-  const onMouseUp = function(event: MouseEvent) {    
+
+  const onMouseUp = function (event: MouseEvent) {
     switch (event.button) {
       case 0:
         event.preventDefault();
@@ -96,20 +104,20 @@ export default function makeControls(bus: Bus) {
         break;
     }
 
-    updateCursor();
+    updateCursor(event);
   };
 
-  const onWheel = function(event: WheelEvent) {
+  const onWheel = function (event: WheelEvent) {
     if (event.deltaY > 0) {
       bus.emit('controlDispatch', 'Mwu', structuredClone(controlState), event);
     }
-    
+
     if (event.deltaY < 0) {
       bus.emit('controlDispatch', 'Mwd', structuredClone(controlState), event);
     }
   };
 
-  const updateCursor = function() {
+  const updateCursor = function (event?: MouseEvent) {
     bus.emit('withCanvas', (canvas) => {
       if (controlState.altPressed && controlState.lmbPressed) {
         return canvas.style.cursor = 'grabbing';
@@ -120,22 +128,88 @@ export default function makeControls(bus: Bus) {
       }
 
       canvas.style.cursor = 'unset';
+
+      if (event) {
+        bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (coordinates) => {
+          controlState.selectedItems.forEach((item) => {
+            if (pointInItem(coordinates, item)) {
+              canvas.style.cursor = 'move'
+            }
+          });
+        });
+      };
     });
   };
 
-  const onSelectedTool = function(tool: ToolType) {
+  const onSelectedTool = function (tool: ToolType) {
     controlState.tool = tool;
     localStorage.setItem('currentTool', tool);
     updateCursor();
   };
 
-  const onWithSelectedTool = function(callback: (tool: ToolType) => void) {
+  const onWithSelectedTool = function (callback: (tool: ToolType) => void) {
     callback(controlState.tool);
   };
 
-  const onWithControlState = function(callback: (controlState: ControlState) => void) {
+  const onWithControlState = function (callback: (controlState: ControlState) => void) {
     callback(controlState);
   };
+
+  const onSelectItems = function (newItems: Set<Item>) {
+    const oldItems = controlState.selectedItems;
+    const addedItems = newItems.difference(oldItems);
+    const removedItems = oldItems.difference(newItems);
+
+    controlState.selectedItems = newItems;
+
+    for (const item of addedItems) {
+      const boundingBox = getItemBoundingBox(item);
+
+      if (boundingBox) {
+        const lineIds: [string, string, string, string] = [v4(), v4(), v4(), v4()];
+        const lines = createDashedRectangle(boundingBox, lineIds);
+
+        itemSelection.set(item.id, lineIds);
+
+        for (const line of lines) {
+          bus.emit('instruction', {
+            type: 'item.add',
+            item: line
+          });
+        }
+      }
+    }
+
+    for (const item of removedItems) {
+      const lineIds = itemSelection.get(item.id);
+
+      itemSelection.delete(item.id);
+
+      for (const id of lineIds ?? []) {
+        bus.emit('instruction', {
+          type: 'item.remove',
+          id
+        })
+      }
+    }
+  }
+
+  const onMouseMove = function (event: MouseEvent) {
+    updateCursor(event);
+  }
+
+  const onEraseItem = function (itemId: string) {
+    const lineIds = itemSelection.get(itemId);
+
+    itemSelection.delete(itemId);
+
+    for (const id of lineIds ?? []) {
+      bus.emit('instruction', {
+        type: 'item.remove',
+        id
+      })
+    }
+  }
 
   const affordances = [
     usePan(bus),
@@ -143,18 +217,20 @@ export default function makeControls(bus: Bus) {
     useDrawCircle(bus),
     useDrawRectangle(bus),
     useSelect(bus),
-    useOpenContextMenu(bus)
+    useOpenContextMenu(bus),
+    useClearSelection(bus)
   ];
 
-  const kill = function() {
+  const kill = function () {
     bus.emit('withCanvas', (canvas) => {
       canvas.removeEventListener('mousedown', onMouseDown);
       canvas.removeEventListener('contextmenu', preventDefault);
       canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('mousemove', onMouseMove);
     });
-    
+
     affordances.forEach(affordance => affordance.kill());
-    
+
     window.removeEventListener('mouseup', onMouseUp)
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
@@ -162,14 +238,17 @@ export default function makeControls(bus: Bus) {
     bus.off('selectedTool', onSelectedTool);
     bus.off('withSelectedTool', onWithSelectedTool);
     bus.off('withControlState', onWithControlState);
+    bus.off('selectItems', onSelectItems);
+    bus.off('eraseItem', onEraseItem)
   };
 
   bus.emit('withCanvas', (canvas) => {
     canvas.addEventListener('mousedown', onMouseDown);
     canvas.addEventListener('contextmenu', preventDefault)
     canvas.addEventListener('wheel', onWheel, { passive: true })
+    canvas.addEventListener('mousemove', onMouseMove);
   });
-  
+
   window.addEventListener('mouseup', onMouseUp)
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
@@ -177,6 +256,8 @@ export default function makeControls(bus: Bus) {
   bus.on('selectedTool', onSelectedTool);
   bus.on('withSelectedTool', onWithSelectedTool);
   bus.on('withControlState', onWithControlState);
+  bus.on('selectItems', onSelectItems);
+  bus.on('eraseItem', onEraseItem)
 
   return {
     kill

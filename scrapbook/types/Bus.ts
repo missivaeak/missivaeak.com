@@ -14,7 +14,7 @@ export type EventMap = {
 
   withMouseToWorld: [Coordinates, (worldCoordinates: Coordinates) => void];
   withMouseToView: [Coordinates, (viewCoordinates: Coordinates) => void];
-  
+
   withWorldItem: [string, (item: Item) => void];
   withWorldItems: [(item: Item) => void];
   withGridItems: [(gridItem: Item<'line'>) => void];
@@ -22,7 +22,7 @@ export type EventMap = {
   withContext: [(context: CanvasRenderingContext2D) => void];
   withTransform: [(transform: DOMMatrix) => void];
   withZoom: [(zoomAmount: number) => void];
-  
+
   zoom: [ZoomOptions];
   pan: [Coordinates];
 
@@ -30,6 +30,7 @@ export type EventMap = {
   selectedTool: [ToolType];
   withSelectedTool: [(tool: ToolType) => void];
 
+  selectItems: [Set<Item>];
   withControlState: [(controlState: ControlState) => void];
   controlDispatch: ControlDispatch;
   contextMenu: [ContextMenuDescriptor] | [null];

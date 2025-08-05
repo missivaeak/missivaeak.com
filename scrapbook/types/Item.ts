@@ -18,7 +18,8 @@ type ItemTransformMap = {
 export type ItemTransform = ItemTransformMap[ItemType];
 
 
-export type Item <T extends ItemType = ItemType> = ItemMap[T];
+export type Item<T extends ItemType = ItemType> = ItemMap[T];
+export type ItemWithoutId<T extends ItemType = ItemType> = Omit<ItemMap[T], 'id'>;
 
 export type CommonItem = {
   id: string;

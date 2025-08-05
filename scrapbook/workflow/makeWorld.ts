@@ -5,25 +5,26 @@ import { Item } from "../types/Item";
 export default function makeWorld(bus: Bus) {
   const world = new Map<string, Item>()
 
-  const withWorldItems = function(callback: (item: Item) => void) {
+  const withWorldItems = function (callback: (item: Item) => void) {
     world.forEach(callback);
   }
 
-  const withWorldItem = function(id: string, callback: (item: Item) => void) {
+  const withWorldItem = function (id: string, callback: (item: Item) => void) {
     const item = world.get(id);
 
     if (item) {
       return callback(item);
     }
   }
-  
-  const onInstruction = function(instruction: Instruction, direction?: InstructionDirection) {
+
+  const onInstruction = function (instruction: Instruction, direction?: InstructionDirection) {
     switch (instruction.type) {
-      case 'item.add': 
+      case 'item.add':
         world.set(instruction.item.id, instruction.item);
         return bus.emit('drawItem', instruction.item);
       case 'item.remove':
         world.delete(instruction.id)
+        bus.emit('eraseItem', instruction.id)
         return bus.emit('redraw');
       case 'item.modify':
         const item = world.get(instruction.id);
@@ -38,7 +39,7 @@ export default function makeWorld(bus: Bus) {
         return bus.emit('redraw');
     }
   }
-      
+
   function kill() {
     bus.off('instruction', onInstruction);
     bus.off('withWorldItems', withWorldItems);

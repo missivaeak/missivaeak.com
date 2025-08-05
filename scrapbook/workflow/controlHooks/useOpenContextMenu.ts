@@ -4,20 +4,20 @@ import { Coordinates, Item } from "@/scrapbook/types/Item";
 import { pointInItem } from "@/scrapbook/utils";
 
 export default function useOpenContextMenu(bus: Bus) {
-  const getItemsAtCoordinates = function(coordinates: Coordinates): Item[] {
-    const items: Item[] = [];
+  const getItemsAtPoint = function (coordinates: Coordinates) {
+    const items = new Set<Item>();
     bus.emit('withMouseToWorld', coordinates, (worldCoordinates) => {
       bus.emit('withWorldItems', (item) => {
         if (pointInItem(worldCoordinates, item)) {
-          items.push(item);
+          items.add(item);
         }
       });
     })
-    
+
     return items;
   }
 
-  const onElseWhereClick = function(event: Event) {
+  const onElseWhereClick = function (event: Event) {
     event.preventDefault();
     bus.emit('contextMenu', null);
     window.removeEventListener('click', onElseWhereClick);
@@ -25,7 +25,7 @@ export default function useOpenContextMenu(bus: Bus) {
     window.removeEventListener('keydown', onElseWhereClick);
   }
 
-  const onControlDispatch: (...args: ControlDispatch) => void = function(key, controlState, event) {
+  const onControlDispatch: (...args: ControlDispatch) => void = function (key, controlState, event) {
     if (key !== 'Rmb') {
       return;
     }
@@ -35,14 +35,16 @@ export default function useOpenContextMenu(bus: Bus) {
       y: event.offsetY
     }
 
-    const items = getItemsAtCoordinates(coordinates).reverse();
+    const items = getItemsAtPoint(coordinates);
 
-    if (items.length > 0) {
+    bus.emit('selectItems', items);
+
+    if (items.size > 0) {
       bus.emit('contextMenu', {
         coordinates,
-        items
+        items: Array.from(items).reverse()
       });
-  
+
       window.addEventListener('click', onElseWhereClick)
       window.addEventListener('wheel', onElseWhereClick)
       window.addEventListener('keydown', onElseWhereClick)
@@ -51,7 +53,7 @@ export default function useOpenContextMenu(bus: Bus) {
 
   bus.on('controlDispatch', onControlDispatch);
 
-  const kill = function() {
+  const kill = function () {
     bus.off('controlDispatch', onControlDispatch);
   };
 

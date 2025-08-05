@@ -26,15 +26,16 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
     payload: {
       length: WORLD_SIZE,
       angle: 0,
-      thickness: gridOptions.axisThickness
+      thickness: gridOptions.axisThickness,
     },
     colour: gridOptions.colour,
     coordinates: {
       x: 0,
       y: edge
-    }
+    },
+    rotation: 0
   });
-  
+
   gridItems.add({
     id: v4(),
     type: 'line',
@@ -47,7 +48,8 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
     coordinates: {
       x: edge,
       y: 0
-    }
+    },
+    rotation: 0
   });
 
   /** Vertical lines */
@@ -64,9 +66,10 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
       coordinates: {
         x: vLine * gridOptions.size * -1,
         y: edge
-      }
+      },
+      rotation: 0
     });
-    
+
     gridItems.add({
       id: v4(),
       type: 'line',
@@ -79,7 +82,8 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
       coordinates: {
         x: vLine * gridOptions.size,
         y: edge
-      }
+      },
+      rotation: 0
     });
   }
 
@@ -97,7 +101,8 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
       coordinates: {
         x: edge,
         y: hLine * gridOptions.size * -1
-      }
+      },
+      rotation: 0
     })
 
     gridItems.add({
@@ -112,19 +117,20 @@ export default function makeGrid(bus: Bus, gridOptions: GridsOptions) {
       coordinates: {
         x: edge,
         y: hLine * gridOptions.size
-      }
+      },
+      rotation: 0
     })
   }
 
-  const withGridItems = function(callback: (item: Item<'line'>) => void) {
+  const withGridItems = function (callback: (item: Item<'line'>) => void) {
     return gridItems.forEach(callback);
   }
 
-  const kill = function() {
+  const kill = function () {
     bus.removeListener('withGridItems', withGridItems);
   }
-  
+
   bus.addListener('withGridItems', withGridItems);
-  
+
   return { kill };
 }
