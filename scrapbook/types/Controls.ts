@@ -16,6 +16,8 @@ export type ControlState = {
   lmbPressed: boolean;
   rmbPressed: boolean;
   selectedItems: Set<Item>;
+  hoveredItems: Set<Item>;
+  interactItems: Set<Item>;
 }
 type KeyboardControlDispatch = [Keybind, ControlState, KeyboardEvent];
 type WheelControlDispatch = ['Mwd' | 'Mwu', ControlState, WheelEvent]

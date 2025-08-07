@@ -12,6 +12,8 @@ import useOpenContextMenu from "./controlHooks/useOpenContextMenu";
 import { Item } from "../types/Item";
 import { v4 } from "uuid";
 import useClearSelection from "./controlHooks/useClearSelection";
+import useMoveItems from "./controlHooks/useMoveItems";
+import { Instruction } from "../types/Instruction";
 
 export default function makeControls(bus: Bus) {
   const storedTool = localStorage.getItem('currentTool') ?? '';
@@ -23,7 +25,9 @@ export default function makeControls(bus: Bus) {
     shiftPressed: false,
     rmbPressed: false,
     lmbPressed: false,
-    selectedItems: new Set<Item>()
+    selectedItems: new Set(),
+    hoveredItems: new Set(),
+    interactItems: new Set()
   };
   const itemSelection = new Map<string, [string, string, string, string]>();
 
@@ -42,10 +46,10 @@ export default function makeControls(bus: Bus) {
         controlState.altPressed = true;
         break;
       default:
-        if (isKeybound(event.key)) {
-          event.preventDefault();
-          bus.emit('controlDispatch', event.key, structuredClone(controlState), event);
-        }
+        if (!isKeybound(event.key)) break;
+
+        event.preventDefault();
+        bus.emit('controlDispatch', event.key, controlState, event);
         break;
     }
 
@@ -80,16 +84,16 @@ export default function makeControls(bus: Bus) {
       case 0:
         event.preventDefault();
         controlState.lmbPressed = true;
-        bus.emit('controlDispatch', 'Lmb', structuredClone(controlState), event);
+        bus.emit('controlDispatch', 'Lmb', controlState, event);
         break;
       case 2:
         event.preventDefault();
         controlState.rmbPressed = true;
-        bus.emit('controlDispatch', 'Rmb', structuredClone(controlState), event);
+        bus.emit('controlDispatch', 'Rmb', controlState, event);
         break;
     }
 
-    updateCursor(event);
+    updateCursor();
   };
 
   const onMouseUp = function (event: MouseEvent) {
@@ -104,7 +108,7 @@ export default function makeControls(bus: Bus) {
         break;
     }
 
-    updateCursor(event);
+    updateCursor();
   };
 
   const onWheel = function (event: WheelEvent) {
@@ -117,7 +121,7 @@ export default function makeControls(bus: Bus) {
     }
   };
 
-  const updateCursor = function (event?: MouseEvent) {
+  const updateCursor = function () {
     bus.emit('withCanvas', (canvas) => {
       if (controlState.altPressed && controlState.lmbPressed) {
         return canvas.style.cursor = 'grabbing';
@@ -127,19 +131,38 @@ export default function makeControls(bus: Bus) {
         return canvas.style.cursor = 'grab';
       }
 
-      canvas.style.cursor = 'unset';
+      if (controlState.tool === 'select' && controlState.interactItems.size > 0) {
+        return canvas.style.cursor = 'move';
+      }
 
-      if (event) {
-        bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (coordinates) => {
-          controlState.selectedItems.forEach((item) => {
-            if (pointInItem(coordinates, item)) {
-              canvas.style.cursor = 'move'
-            }
-          });
-        });
-      };
+      canvas.style.cursor = 'unset';
     });
   };
+
+  const updateHoveredItems = function (event: MouseEvent) {
+    controlState.hoveredItems = new Set<Item>();
+
+    bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (coordinates) => {
+      bus.emit('withWorldItems', (item) => {
+        if (!pointInItem(coordinates, item)) return;
+
+        controlState.hoveredItems.add(item);
+      });
+    });
+  };
+
+  const updateInteractItems = function () {
+    const { hoveredItems, selectedItems } = controlState;
+    controlState.interactItems = new Set();
+
+    if (selectedItems.size > 0 && selectedItems.intersection(hoveredItems).size > 0) {
+      controlState.interactItems = selectedItems;
+    }
+
+    if (selectedItems.size === 0) {
+      controlState.interactItems = hoveredItems;
+    }
+  }
 
   const onSelectedTool = function (tool: ToolType) {
     controlState.tool = tool;
@@ -165,18 +188,18 @@ export default function makeControls(bus: Bus) {
     for (const item of addedItems) {
       const boundingBox = getItemBoundingBox(item);
 
-      if (boundingBox) {
-        const lineIds: [string, string, string, string] = [v4(), v4(), v4(), v4()];
-        const lines = createDashedRectangle(boundingBox, lineIds);
+      if (!boundingBox) continue;
 
-        itemSelection.set(item.id, lineIds);
+      const lineIds: [string, string, string, string] = [v4(), v4(), v4(), v4()];
+      const lines = createDashedRectangle(boundingBox, lineIds);
 
-        for (const line of lines) {
-          bus.emit('instruction', {
-            type: 'item.add',
-            item: line
-          });
-        }
+      itemSelection.set(item.id, lineIds);
+
+      for (const line of lines) {
+        bus.emit('instruction', {
+          type: 'item.add',
+          item: line
+        });
       }
     }
 
@@ -195,7 +218,9 @@ export default function makeControls(bus: Bus) {
   }
 
   const onMouseMove = function (event: MouseEvent) {
-    updateCursor(event);
+    updateHoveredItems(event);
+    updateInteractItems();
+    updateCursor();
   }
 
   const onEraseItem = function (itemId: string) {
@@ -211,6 +236,28 @@ export default function makeControls(bus: Bus) {
     }
   }
 
+  const onModifyItem = function (item: Item, modification: Partial<Omit<Item, 'id'>>) {
+    if (!modification.payload && !modification.coordinates) return;
+
+    const lineIds = itemSelection.get(item.id);
+
+    if (!lineIds) return;
+
+    const boundingBox = getItemBoundingBox(item);
+
+    if (!boundingBox) return;
+
+    const lines = createDashedRectangle(boundingBox, lineIds);
+
+    for (const line of lines) {
+      bus.emit('instruction', {
+        type: 'item.modify',
+        id: line.id,
+        item: line
+      })
+    }
+  }
+
   const affordances = [
     usePan(bus),
     useZoom(bus),
@@ -218,7 +265,8 @@ export default function makeControls(bus: Bus) {
     useDrawRectangle(bus),
     useSelect(bus),
     useOpenContextMenu(bus),
-    useClearSelection(bus)
+    useClearSelection(bus),
+    useMoveItems(bus)
   ];
 
   const kill = function () {
@@ -239,7 +287,8 @@ export default function makeControls(bus: Bus) {
     bus.off('withSelectedTool', onWithSelectedTool);
     bus.off('withControlState', onWithControlState);
     bus.off('selectItems', onSelectItems);
-    bus.off('eraseItem', onEraseItem)
+    bus.off('eraseItem', onEraseItem);
+    bus.off('modifyItem', onModifyItem);
   };
 
   bus.emit('withCanvas', (canvas) => {
@@ -257,7 +306,8 @@ export default function makeControls(bus: Bus) {
   bus.on('withSelectedTool', onWithSelectedTool);
   bus.on('withControlState', onWithControlState);
   bus.on('selectItems', onSelectItems);
-  bus.on('eraseItem', onEraseItem)
+  bus.on('eraseItem', onEraseItem);
+  bus.on('modifyItem', onModifyItem);
 
   return {
     kill

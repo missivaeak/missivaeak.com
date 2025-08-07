@@ -34,6 +34,8 @@ export default function makeWorld(bus: Bus) {
             // @ts-expect-error
             item[key] = value;
           }
+
+          bus.emit('modifyItem', item, instruction.item);
         }
 
         return bus.emit('redraw');

@@ -10,6 +10,7 @@ export type EventMap = {
   instruction: [Instruction, InstructionDirection] | [Instruction];
   drawItem: [Item];
   eraseItem: [string];
+  modifyItem: [Item, Partial<Omit<Item, 'id'>>];
   redraw: [];
 
   withMouseToWorld: [Coordinates, (worldCoordinates: Coordinates) => void];

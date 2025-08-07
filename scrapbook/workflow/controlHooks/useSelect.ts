@@ -1,7 +1,7 @@
 import { Bus } from "@/scrapbook/types/Bus";
 import { ControlDispatch } from "@/scrapbook/types/Controls";
 import { Coordinates, Item } from "@/scrapbook/types/Item";
-import { BoundingBox, createDashedRectangle, getRandomNiceColour, preventDefault, rectangleInItem } from "@/scrapbook/utils";
+import { BoundingBox, createDashedRectangle, getRandomNiceColour, pointInItem, preventDefault, rectangleInItem } from "@/scrapbook/utils";
 import { v4 } from "uuid";
 
 export default function useSelect(bus: Bus) {
@@ -12,6 +12,17 @@ export default function useSelect(bus: Bus) {
       if (rectangleInItem(selection, item)) {
         items.add(item);
       }
+    });
+
+    return items;
+  }
+
+  const getItemsAtPoint = function (coordinates: Coordinates) {
+    const items = new Set<Item>();
+    bus.emit('withWorldItems', (item) => {
+      if (!pointInItem(coordinates, item)) return;
+
+      items.add(item);
     });
 
     return items;
@@ -65,6 +76,13 @@ export default function useSelect(bus: Bus) {
     if (!(key === 'Lmb' && controlState.tool === 'select' && !controlState.altPressed)) {
       return;
     }
+
+    if (controlState.selectedItems.size === 0 && controlState.hoveredItems.size > 0) {
+      const lastItem = [...controlState.hoveredItems][controlState.hoveredItems.size - 1];
+      return bus.emit('selectItems', new Set([lastItem]));
+    }
+
+    if (controlState.interactItems.size > 0) return;
 
     bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (coordinates) => {
       const itemId = v4();
