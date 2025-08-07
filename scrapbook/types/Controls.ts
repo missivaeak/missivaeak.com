@@ -4,7 +4,7 @@ import { Coordinates, Item } from "./Item";
 export const actions = ['none', 'typing'] as const;
 export type Action = typeof actions[number];
 
-export const keybinds = ['Del', 'Escape'] as const;
+export const keybinds = ['Delete', 'Escape'] as const;
 export type Keybind = typeof keybinds[number];
 
 export type ControlState = {

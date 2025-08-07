@@ -14,6 +14,7 @@ import { v4 } from "uuid";
 import useClearSelection from "./controlHooks/useClearSelection";
 import useMoveItems from "./controlHooks/useMoveItems";
 import { Instruction } from "../types/Instruction";
+import useRemoveItems from "./controlHooks/useRemoveItems";
 
 export default function makeControls(bus: Bus) {
   const storedTool = localStorage.getItem('currentTool') ?? '';
@@ -266,7 +267,8 @@ export default function makeControls(bus: Bus) {
     useSelect(bus),
     useOpenContextMenu(bus),
     useClearSelection(bus),
-    useMoveItems(bus)
+    useMoveItems(bus),
+    useRemoveItems(bus)
   ];
 
   const kill = function () {
