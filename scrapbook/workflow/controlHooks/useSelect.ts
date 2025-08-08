@@ -47,7 +47,7 @@ export default function useSelect(bus: Bus) {
       });
     }
 
-    bus.emit('selectItems', getItemsInSelection(selection));
+    bus.emit('select', getItemsInSelection(selection));
 
     return function onMouseMove(event: MouseEvent) {
       bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (endCoordinates) => {
@@ -67,7 +67,7 @@ export default function useSelect(bus: Bus) {
           });
         }
 
-        bus.emit('selectItems', getItemsInSelection(selection));
+        bus.emit('select', getItemsInSelection(selection));
       });
     }
   };
@@ -79,7 +79,7 @@ export default function useSelect(bus: Bus) {
 
     if (controlState.selectedItems.size === 0 && controlState.hoveredItems.size > 0) {
       const lastItem = [...controlState.hoveredItems][controlState.hoveredItems.size - 1];
-      return bus.emit('selectItems', new Set([lastItem]));
+      return bus.emit('select', new Set([lastItem]));
     }
 
     if (controlState.interactItems.size > 0) return;

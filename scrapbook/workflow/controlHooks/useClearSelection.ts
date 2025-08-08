@@ -8,7 +8,7 @@ export default function useClearSelection(bus: Bus) {
       return;
     }
 
-    bus.emit('selectItems', new Set());
+    bus.emit('select', new Set());
   }
 
   const kill = function () {

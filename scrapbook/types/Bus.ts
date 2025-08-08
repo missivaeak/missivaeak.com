@@ -26,11 +26,11 @@ export type EventMap = {
   zoom: [ZoomOptions];
   pan: [Coordinates];
 
-  connectionStatusUpdated: [Partial<ConnectionStatus>];
-  selectedTool: [ToolType];
-  withSelectedTool: [(tool: ToolType) => void];
+  connectionStatusUpdate: [Partial<ConnectionStatus>];
+  tool: [ToolType];
+  withTool: [(tool: ToolType) => void];
 
-  selectItems: [Set<Item>];
+  select: [Set<Item>];
   withControlState: [(controlState: ControlState) => void];
   controlDispatch: ControlDispatch;
   contextMenu: [ContextMenuDescriptor] | [null];

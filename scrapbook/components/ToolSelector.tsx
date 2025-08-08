@@ -31,10 +31,6 @@ export default function ToolSelector({
       component: SquareIcon,
       type: "drawRectangle",
     },
-    {
-      component: ArrowCrossIcon,
-      type: "move",
-    },
   ];
 
   return (

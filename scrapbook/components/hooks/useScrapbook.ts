@@ -21,7 +21,7 @@ export default function useScrapbook(canvas: HTMLCanvasElement | null): Scrapboo
   const zoomControls = useZoomControls(bus);
   const toolSelectorControls = useToolSelectorControls(bus);
   const contextMenuControls = useContextMenuControls(bus);
-  
+
   useEffect(() => {
     if (!canvas) return;
 
@@ -30,8 +30,8 @@ export default function useScrapbook(canvas: HTMLCanvasElement | null): Scrapboo
       height: window.innerHeight
     }
     const { kill, bus, resize } = makeScrapbook({ canvas, dimensions });
-    
-    const onResize = function(_: Event) {
+
+    const onResize = function (_: Event) {
       resize({
         width: window.innerWidth,
         height: window.innerHeight

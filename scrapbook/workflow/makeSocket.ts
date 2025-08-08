@@ -14,39 +14,39 @@ export default function makeSocket(bus: Bus) {
     sendDeferredInstructions();
   }, THROTTLE);
 
-  const sendUnsentInstructions = function() {
+  const sendUnsentInstructions = function () {
     unsentInstructions.forEach((instruction) => send(instruction));
     unsentInstructions.clear();
   }
 
-  const sendDeferredInstructions = function() {
+  const sendDeferredInstructions = function () {
     deferredModifyInstructions.forEach((instruction) => send(instruction));
     deferredModifyInstructions.clear();
   };
-  
-  const connect = function() {
+
+  const connect = function () {
     const socket = new WebSocket('ws://localhost:8080')
-    
+
     socket.addEventListener('open', onOpen)
     socket.addEventListener('close', onClose)
 
     return socket;
   }
 
-  const onOpen = function(_: Event) {
+  const onOpen = function (_: Event) {
     socket.addEventListener('message', onMessage)
     bus.off('instruction', onInstructionOffline);
     bus.on('instruction', onInstruction);
-    bus.emit('connectionStatusUpdated', { online: true });
-    
+    bus.emit('connectionStatusUpdate', { online: true });
+
     for (const query of hydrationQueries) {
       socket.send(JSON.stringify(query));
     }
   }
 
-  const onMessage = async function(message: MessageEvent<string>) {
+  const onMessage = async function (message: MessageEvent<string>) {
     let payload: Instruction;
-    
+
     try {
       payload = JSON.parse(await message.data) as Instruction;
     } catch (outerError) {
@@ -71,15 +71,15 @@ export default function makeSocket(bus: Bus) {
     bus.emit('instruction', payload, "incoming");
   }
 
-  const onInstructionOffline = function(instruction: Instruction, direction?: InstructionDirection) {
+  const onInstructionOffline = function (instruction: Instruction, direction?: InstructionDirection) {
     if (direction === "incoming") return;
 
     unsentInstructions.add(instruction);
   };
 
-  const onInstruction = function(instruction: Instruction, direction?: InstructionDirection) {
+  const onInstruction = function (instruction: Instruction, direction?: InstructionDirection) {
     if (direction === "incoming") return;
-    
+
     switch (instruction.type) {
       case 'item.modify':
         return deferredSend(instruction);
@@ -88,7 +88,7 @@ export default function makeSocket(bus: Bus) {
     }
   }
 
-  const deferredSend = function(instruction: Instruction<'item.modify'>) {
+  const deferredSend = function (instruction: Instruction<'item.modify'>) {
     const deferredInstruction = deferredModifyInstructions.get(instruction.id);
 
     if (deferredInstruction) {
@@ -103,7 +103,7 @@ export default function makeSocket(bus: Bus) {
     return deferredModifyInstructions.set(instruction.id, instruction);
   };
 
-  const send = function(instruction: Instruction, direction?: InstructionDirection) {
+  const send = function (instruction: Instruction, direction?: InstructionDirection) {
     try {
       socket.send(JSON.stringify(instruction));
     } catch (e) {
@@ -112,19 +112,19 @@ export default function makeSocket(bus: Bus) {
     }
   }
 
-  const kill = function() {
+  const kill = function () {
     clearInterval(pulse);
     bus.off('instruction', onInstruction);
     socket.removeEventListener('message', onMessage);
-    socket.removeEventListener('open', onOpen); 
+    socket.removeEventListener('open', onOpen);
     socket.removeEventListener('close', onClose);
     socket.close();
   }
 
-  const onClose = function(_: CloseEvent) {
+  const onClose = function (_: CloseEvent) {
     console.warn("Lost websocket connection, trying to reconnect...")
-    
-    bus.emit('connectionStatusUpdated', { online: false });
+
+    bus.emit('connectionStatusUpdate', { online: false });
     bus.off('instruction', onInstruction);
     bus.on('instruction', onInstructionOffline);
 

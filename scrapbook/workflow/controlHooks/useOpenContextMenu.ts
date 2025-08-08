@@ -37,7 +37,7 @@ export default function useOpenContextMenu(bus: Bus) {
 
     const items = getItemsAtPoint(coordinates);
 
-    bus.emit('selectItems', items);
+    bus.emit('select', items);
 
     if (items.size > 0) {
       bus.emit('contextMenu', {

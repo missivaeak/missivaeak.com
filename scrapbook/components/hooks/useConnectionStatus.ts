@@ -4,21 +4,21 @@ import { ConnectionStatus } from "../ConnectionStatusHUD";
 
 export default function useConnectionStatus(bus?: Bus) {
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>({ online: false, latency: 0 });
-  
+
   useEffect(() => {
     if (!bus) return;
 
-    const onConnectionStatusUpdated = function(updatedConnectionStatus: Partial<ConnectionStatus>) {
+    const onConnectionStatusUpdated = function (updatedConnectionStatus: Partial<ConnectionStatus>) {
       setConnectionStatus({
         ...connectionStatus,
         ...updatedConnectionStatus,
       });
     }
 
-    bus.on('connectionStatusUpdated', onConnectionStatusUpdated);
+    bus.on('connectionStatusUpdate', onConnectionStatusUpdated);
 
     return () => {
-      bus.off('connectionStatusUpdated', onConnectionStatusUpdated)
+      bus.off('connectionStatusUpdate', onConnectionStatusUpdated)
     };
   }, [bus]);
 

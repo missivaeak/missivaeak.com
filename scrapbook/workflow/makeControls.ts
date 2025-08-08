@@ -165,13 +165,13 @@ export default function makeControls(bus: Bus) {
     }
   }
 
-  const onSelectedTool = function (tool: ToolType) {
+  const onTool = function (tool: ToolType) {
     controlState.tool = tool;
     localStorage.setItem('currentTool', tool);
     updateCursor();
   };
 
-  const onWithSelectedTool = function (callback: (tool: ToolType) => void) {
+  const onWithTool = function (callback: (tool: ToolType) => void) {
     callback(controlState.tool);
   };
 
@@ -179,7 +179,7 @@ export default function makeControls(bus: Bus) {
     callback(controlState);
   };
 
-  const onSelectItems = function (newItems: Set<Item>) {
+  const onSelect = function (newItems: Set<Item>) {
     const oldItems = controlState.selectedItems;
     const addedItems = newItems.difference(oldItems);
     const removedItems = oldItems.difference(newItems);
@@ -285,10 +285,10 @@ export default function makeControls(bus: Bus) {
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('keypress', onKeyPress);
-    bus.off('selectedTool', onSelectedTool);
-    bus.off('withSelectedTool', onWithSelectedTool);
+    bus.off('tool', onTool);
+    bus.off('withTool', onWithTool);
     bus.off('withControlState', onWithControlState);
-    bus.off('selectItems', onSelectItems);
+    bus.off('select', onSelect);
     bus.off('eraseItem', onEraseItem);
     bus.off('modifyItem', onModifyItem);
   };
@@ -304,10 +304,10 @@ export default function makeControls(bus: Bus) {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('keypress', onKeyPress);
-  bus.on('selectedTool', onSelectedTool);
-  bus.on('withSelectedTool', onWithSelectedTool);
+  bus.on('tool', onTool);
+  bus.on('withTool', onWithTool);
   bus.on('withControlState', onWithControlState);
-  bus.on('selectItems', onSelectItems);
+  bus.on('select', onSelect);
   bus.on('eraseItem', onEraseItem);
   bus.on('modifyItem', onModifyItem);
 
