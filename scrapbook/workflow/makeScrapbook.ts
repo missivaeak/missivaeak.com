@@ -18,7 +18,7 @@ type MakeScrapbookProps = {
   dimensions: Dimensions
 };
 
-export default function makeScrapbook({ canvas , dimensions } : MakeScrapbookProps) {
+export default function makeScrapbook({ canvas, dimensions }: MakeScrapbookProps) {
   const bus: Bus = new EventEmitter();
   const context = canvas.getContext('2d');
   const gridOptions: GridsOptions = {
@@ -29,7 +29,7 @@ export default function makeScrapbook({ canvas , dimensions } : MakeScrapbookPro
   }
 
   assert(context);
-  
+
   bus.on('withCanvas', (callback) => callback(canvas));
   bus.on('withContext', (callback) => callback(context));
 
@@ -39,21 +39,19 @@ export default function makeScrapbook({ canvas , dimensions } : MakeScrapbookPro
   const view = makeView(bus);
   const grid = makeGrid(bus, gridOptions);
   const socket = makeSocket(bus);
-  
+
   /** Set up the canvas size and center the view */
   canvas.width = dimensions.width;
   canvas.height = dimensions.height;
   bus.emit('pan', { x: canvas.width / 2, y: canvas.height / 2 });
 
   /** Should be called when the window size changes */
-  const resize = function(dimensions: Dimensions) {
+  const resize = function (dimensions: Dimensions) {
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
-
-    bus.emit('redraw');
   };
-  
-  const kill = function() {
+
+  const kill = function () {
     socket.kill();
     context.reset();
     world.kill();
@@ -63,6 +61,6 @@ export default function makeScrapbook({ canvas , dimensions } : MakeScrapbookPro
     controls.kill();
     bus.removeAllListeners();
   }
-  
+
   return { kill, bus, resize };
 }

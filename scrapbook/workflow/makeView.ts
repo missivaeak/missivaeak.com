@@ -7,26 +7,16 @@ export type ZoomOptions = {
   origin?: Coordinates;
 }
 
-export default function makeView(bus: Bus) { 
+export default function makeView(bus: Bus) {
   const transform = new DOMMatrix();
 
-  const redraw = function() {
-    bus.emit('withContext', (context) => {
-      context.reset();
-      context.setTransform(transform)
-      bus.emit('withGridItems', (item) => bus.emit('drawItem', item));
-      bus.emit('withWorldItems', (item) => bus.emit('drawItem', item));
-    });
-  }
-
-  const onZoom = function({amount, origin}: ZoomOptions) {
+  const onZoom = function ({ amount, origin }: ZoomOptions) {
     const currentScale = transform.a;
     const newScale = amount / 100;
     const scaling = newScale / currentScale;
 
     if (origin) {
       transform.scaleSelf(scaling, scaling, 1, origin.x, origin.y);
-      redraw();
 
       return;
     }
@@ -35,23 +25,21 @@ export default function makeView(bus: Bus) {
       const originX = ((canvas.height / 2) - transform.e) / scaling;
       const originY = ((canvas.width / 2) - transform.f) / scaling;
 
-      transform.scaleSelf(scaling, scaling, 1, originX, originY);  
-      redraw();
+      transform.scaleSelf(scaling, scaling, 1, originX, originY);
     });
   }
 
-  const onWithZoom = function(callback: (zoomAmount: number) => void) {
+  const onWithZoom = function (callback: (zoomAmount: number) => void) {
     callback(transform.a * 100);
   }
 
-  const onPan = function({x, y}: Coordinates) {
+  const onPan = function ({ x, y }: Coordinates) {
     const scale = transform.a;
 
     transform.translateSelf(x / scale, y / scale);
-    redraw();
   }
-  
-  const withMouseToWorld = function(mouseCoordinates: Coordinates, callback: (worldCoordinates: Coordinates) => void) {
+
+  const withMouseToWorld = function (mouseCoordinates: Coordinates, callback: (worldCoordinates: Coordinates) => void) {
     const scaledPixelsPerUnit = PIXELS_PER_UNIT * transform.a
 
     return callback({
@@ -60,19 +48,29 @@ export default function makeView(bus: Bus) {
     })
   };
 
-  const withMouseToView = function(mouseCoordinates: Coordinates, callback: (viewCoordinates: Coordinates) => void) {
+  const withMouseToView = function (mouseCoordinates: Coordinates, callback: (viewCoordinates: Coordinates) => void) {
     return callback({
       x: (mouseCoordinates.x - transform.e) / transform.a,
       y: (mouseCoordinates.y - transform.f) / transform.a
     })
   };
 
-  const withTransform = function(callback: (transform: DOMMatrix) => void) {
+  const withTransform = function (callback: (transform: DOMMatrix) => void) {
     return callback(transform);
   }
 
-  const kill = function() {
-    bus.off('redraw', redraw);
+  const render = function () {
+    bus.emit('withContext', (context) => {
+      context.reset();
+      context.setTransform(transform)
+      bus.emit('withGridItems', (item) => bus.emit('drawItem', item));
+      bus.emit('withWorldItems', (item) => bus.emit('drawItem', item));
+    });
+
+    requestAnimationFrame(render);
+  };
+
+  const kill = function () {
     bus.off('zoom', onZoom);
     bus.off('pan', onPan);
     bus.off('withMouseToWorld', withMouseToWorld);
@@ -81,13 +79,14 @@ export default function makeView(bus: Bus) {
     bus.off('withZoom', onWithZoom);
   }
 
-  bus.on('redraw', redraw);
   bus.on('zoom', onZoom);
   bus.on('pan', onPan);
   bus.on('withMouseToWorld', withMouseToWorld);
   bus.on('withMouseToView', withMouseToView);
-  bus.on('withTransform', withTransform);	
+  bus.on('withTransform', withTransform);
   bus.on('withZoom', onWithZoom);
-  
+
+  render();
+
   return { kill };
 }

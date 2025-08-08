@@ -21,11 +21,12 @@ export default function makeWorld(bus: Bus) {
     switch (instruction.type) {
       case 'item.add':
         world.set(instruction.item.id, instruction.item);
-        return bus.emit('drawItem', instruction.item);
+        bus.emit('drawItem', instruction.item);
+        return;
       case 'item.remove':
         world.delete(instruction.id)
         bus.emit('eraseItem', instruction.id)
-        return bus.emit('redraw');
+        return;
       case 'item.modify':
         const item = world.get(instruction.id);
 
@@ -38,7 +39,7 @@ export default function makeWorld(bus: Bus) {
           bus.emit('modifyItem', item, instruction.item);
         }
 
-        return bus.emit('redraw');
+        return;
     }
   }
 

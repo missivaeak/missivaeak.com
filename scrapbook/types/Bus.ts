@@ -11,7 +11,6 @@ export type EventMap = {
   drawItem: [Item];
   eraseItem: [string];
   modifyItem: [Item, Partial<Omit<Item, 'id'>>];
-  redraw: [];
 
   withMouseToWorld: [Coordinates, (worldCoordinates: Coordinates) => void];
   withMouseToView: [Coordinates, (viewCoordinates: Coordinates) => void];
