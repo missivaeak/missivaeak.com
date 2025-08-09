@@ -7,12 +7,14 @@ import useConnectionStatus from "./useConnectionStatus";
 import useToolSelectorControls, { ToolSelectorControls } from "./useToolSelectorControls";
 import { ContextMenuControls } from "./useContextMenu";
 import useContextMenuControls from "./useContextMenu";
+import useColourSelectorControls, { ColourSelectorControls } from "./useColourSelectorControls";
 
 type ScrapbookHook = {
   zoomControls?: ZoomControls;
   connectionStatus?: ConnectionStatus;
   toolSelectorControls?: ToolSelectorControls;
   contextMenuControls?: ContextMenuControls;
+  colourSelectorControls?: ColourSelectorControls;
 }
 
 export default function useScrapbook(canvas: HTMLCanvasElement | null): ScrapbookHook {
@@ -21,6 +23,7 @@ export default function useScrapbook(canvas: HTMLCanvasElement | null): Scrapboo
   const zoomControls = useZoomControls(bus);
   const toolSelectorControls = useToolSelectorControls(bus);
   const contextMenuControls = useContextMenuControls(bus);
+  const colourSelectorControls = useColourSelectorControls(bus);
 
   useEffect(() => {
     if (!canvas) return;
@@ -48,5 +51,5 @@ export default function useScrapbook(canvas: HTMLCanvasElement | null): Scrapboo
     }
   }, [canvas])
 
-  return { connectionStatus, zoomControls, toolSelectorControls, contextMenuControls };
+  return { connectionStatus, zoomControls, toolSelectorControls, contextMenuControls, colourSelectorControls };
 }

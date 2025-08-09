@@ -5,6 +5,7 @@ import { ZoomOptions } from "../workflow/makeView";
 import { ConnectionStatus } from "../components/ConnectionStatusHUD";
 import { ToolType } from "./Tools";
 import { ControlDispatch, ControlState, ContextMenuDescriptor } from "./Controls";
+import { ColourKey } from "../components/hooks/useColourSelectorControls";
 
 export type EventMap = {
   instruction: [Instruction, InstructionDirection] | [Instruction];
@@ -29,6 +30,9 @@ export type EventMap = {
   connectionStatusUpdate: [Partial<ConnectionStatus>];
   tool: [ToolType];
   withTool: [(tool: ToolType) => void];
+
+  colour: [ColourKey, string];
+  withColour: [(colour: { foreground: string, background: string }) => void];
 
   select: [Set<Item>];
   withControlState: [(controlState: ControlState) => void];

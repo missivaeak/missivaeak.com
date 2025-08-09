@@ -1,0 +1,55 @@
+@use "vars";
+
+$widget-button-offset: 4px;
+
+.colour-selector {
+  background-color: vars.$light-colour;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+  width: 40px;
+  border-radius: 20px;
+  outline: solid 1px #fff;
+  overflow: hidden;
+
+  font-size: 24px;
+}
+
+.colour-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  color: vars.$dark-colour;
+}
+
+.colour-selector-widget {
+  position: relative;
+
+  width: 40px;
+  height: 45px;
+  padding-bottom: 5px;
+
+  button {
+    font-size: 22px;
+    background-color: unset;
+    height: 1em;
+    width: 1em;
+
+    position: absolute;
+
+    &:nth-of-type(1) {
+      top: $widget-button-offset;
+      left: $widget-button-offset;
+      z-index: 1;
+    }
+
+    &:nth-of-type(2) {
+      bottom: $widget-button-offset + 5px;
+      right: $widget-button-offset;
+    }
+  }
+}
