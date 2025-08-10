@@ -7,20 +7,23 @@ import { v4 } from "uuid";
 export default function useDrawCircle(bus: Bus) {
   const makeOnMouseMove = function (startCoordinates: Coordinates) {
     const id = v4();
-    bus.emit('instruction', {
-      type: 'item.add',
-      item: {
-        id,
-        persist: true,
-        coordinates: startCoordinates,
-        rotation: 0,
-        colour: getRandomNiceColour(),
-        type: 'circle',
-        payload: {
-          minorRadius: 0,
-          majorRadius: 0
+
+    bus.emit('withColour', (colour) => {
+      bus.emit('instruction', {
+        type: 'item.add',
+        item: {
+          id,
+          persist: true,
+          coordinates: startCoordinates,
+          rotation: 0,
+          colour: colour.foreground,
+          type: 'circle',
+          payload: {
+            minorRadius: 0,
+            majorRadius: 0
+          }
         }
-      }
+      });
     });
 
 

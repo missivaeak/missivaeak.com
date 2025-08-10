@@ -5,23 +5,25 @@ import { getRandomNiceColour, preventDefault } from "@/scrapbook/utils";
 import { v4 } from "uuid";
 
 export default function useDrawRectangle(bus: Bus) {
-  const makeOnMouseMove = function(startCoordinates: Coordinates, id: string) {
-    bus.emit('instruction', {
-      type: 'item.add',
-      item: {
-        id,
-        persist: true,
-        coordinates: startCoordinates,
-        rotation: 0,
-        colour: getRandomNiceColour(),
-        type: 'rectangle',
-        payload: {
-          width: 0,
-          height: 0
+  const makeOnMouseMove = function (startCoordinates: Coordinates, id: string) {
+    bus.emit('withColour', (colour) => {
+      bus.emit('instruction', {
+        type: 'item.add',
+        item: {
+          id,
+          persist: true,
+          coordinates: startCoordinates,
+          rotation: 0,
+          colour: colour.foreground,
+          type: 'rectangle',
+          payload: {
+            width: 0,
+            height: 0
+          }
         }
-      }
+      });
     });
-    
+
 
     return function onMouseMove(event: MouseEvent) {
       bus.emit('withMouseToWorld', { x: event.offsetX, y: event.offsetY }, (endCoordinates) => {
@@ -46,7 +48,7 @@ export default function useDrawRectangle(bus: Bus) {
     }
   };
 
-  const onControlDispatch: (...args: ControlDispatch) => void = function(key, controlState, event) {
+  const onControlDispatch: (...args: ControlDispatch) => void = function (key, controlState, event) {
     if (!(key === 'Lmb' && controlState.tool === 'drawRectangle' && !controlState.altPressed)) {
       return;
     }
@@ -55,7 +57,7 @@ export default function useDrawRectangle(bus: Bus) {
       const itemId = v4();
       const onMouseMove = makeOnMouseMove(coordinates, itemId);
 
-      const onMouseUp = function(event: MouseEvent) {
+      const onMouseUp = function (event: MouseEvent) {
         event.preventDefault()
 
         bus.emit('withCanvas', (canvas) => {
@@ -63,17 +65,17 @@ export default function useDrawRectangle(bus: Bus) {
         })
         window.removeEventListener('mouseup', onMouseUp);
       }
-      
+
       bus.emit('withCanvas', (canvas) => {
         canvas.addEventListener('mousemove', onMouseMove);
       });
       window.addEventListener('mouseup', onMouseUp);
-    })    
+    })
   }
 
   bus.on('controlDispatch', onControlDispatch);
 
-  const kill = function() {
+  const kill = function () {
     bus.off('controlDispatch', onControlDispatch);
   };
 

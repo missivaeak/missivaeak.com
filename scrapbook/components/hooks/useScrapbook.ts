@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import makeScrapbook from "../../workflow/makeScrapbook";
 import { ConnectionStatus } from "../ConnectionStatusHUD";

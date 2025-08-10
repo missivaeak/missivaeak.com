@@ -1,39 +1,37 @@
+"use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Bus } from "../../types/Bus";
-import { ToolType } from "../../types/Tools";
-
-export type ColourKey = 'foregound' | 'background';
+import { ColourStateKey } from "@/scrapbook/types/Controls";
 
 export type ColourSelectorControls = {
   foreground: string;
   background: string;
-  setColour: (key: ColourKey, colour: string) => void;
+  setColour: (key: ColourStateKey, colour: string) => void;
 };
 
 export default function useColourSelectorControls(bus?: Bus) {
-  const [colourSelectorControls, setColourSelectorControls] = useState<ColourSelectorControls>({ foreground: '#FFFFFF', background: "#000000", setColour: () => { } });
+  const [foreground, setForeground] = useState<string>("#000000")
+  const [background, setBackground] = useState<string>("#ffffff")
+  const setColour = useCallback((key: ColourStateKey, colour: string) => {
+    bus?.emit('colour', key, colour)
+  }, [bus]);
 
   useEffect(() => {
     if (!bus) return;
 
-    const onColour = function (key: ColourKey, colour: string) {
-      setColourSelectorControls({
-        ...colourSelectorControls,
-        setColour,
-        [key]: colour
-      });
-    }
-
-    const setColour = function (key: ColourKey, colour: string) {
-      bus.emit('colour', key, colour)
+    const onColour = function (key: ColourStateKey, colour: string) {
+      switch (key) {
+        case 'foreground':
+          return setForeground(colour);
+        case 'background':
+          return setBackground(colour);
+      }
     }
 
     bus.emit('withColour', (colour) => {
-      setColourSelectorControls({
-        ...colour,
-        setColour
-      })
+      setForeground(colour.foreground);
+      setBackground(colour.background);
     });
 
     bus.on('colour', onColour);
@@ -43,5 +41,9 @@ export default function useColourSelectorControls(bus?: Bus) {
     };
   }, [bus]);
 
-  return colourSelectorControls
+  return {
+    background,
+    foreground,
+    setColour
+  };
 }

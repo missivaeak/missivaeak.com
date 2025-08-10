@@ -1,7 +1,7 @@
 import { Bus } from "../types/Bus"
-import { createDashedRectangle, getItemBoundingBox, isKeybound, pointInItem, preventDefault } from "../utils";
+import { createDashedRectangle, getItemBoundingBox, getRandomNiceColour, isKeybound, pointInItem, preventDefault } from "../utils";
 import { TOOL_DEFAULT } from "../constants";
-import { ControlState } from "../types/Controls";
+import { ColourState, ColourStateKey, ControlState } from "../types/Controls";
 import { isToolType, ToolType, toolTypes } from "../types/Tools";
 import useZoom from "./controlHooks/useZoom";
 import useDrawCircle from "./controlHooks/useDrawCircle";
@@ -18,6 +18,9 @@ import useRemoveItems from "./controlHooks/useRemoveItems";
 
 export default function makeControls(bus: Bus) {
   const storedTool = localStorage.getItem('currentTool') ?? '';
+  const storedForegroundColour = localStorage.getItem('foregroundColour');
+  const storedBackgroundColour = localStorage.getItem('backgroundColour');
+  const storedUserColour = localStorage.getItem('userColour');
   const controlState: ControlState = {
     tool: isToolType(storedTool) ? storedTool : TOOL_DEFAULT,
     action: 'none',
@@ -28,8 +31,13 @@ export default function makeControls(bus: Bus) {
     lmbPressed: false,
     selectedItems: new Set(),
     hoveredItems: new Set(),
-    interactItems: new Set()
+    interactItems: new Set(),
   };
+  const colourState: ColourState = {
+    background: storedBackgroundColour ?? '#ffffff',
+    foreground: storedForegroundColour ?? '#000000',
+    user: storedUserColour ?? getRandomNiceColour()
+  }
   const itemSelection = new Map<string, [string, string, string, string]>();
 
   const onKeyDown = function (event: KeyboardEvent) {
@@ -259,6 +267,16 @@ export default function makeControls(bus: Bus) {
     }
   }
 
+  const onColour = function (key: ColourStateKey, colour: string) {
+    colourState[key] = colour;
+
+    localStorage.setItem(`${key}Colour`, colour);
+  }
+
+  const onWithColour = function (callback: (colour: { foreground: string, background: string }) => void) {
+    callback(colourState)
+  };
+
   const affordances = [
     usePan(bus),
     useZoom(bus),
@@ -291,6 +309,8 @@ export default function makeControls(bus: Bus) {
     bus.off('select', onSelect);
     bus.off('eraseItem', onEraseItem);
     bus.off('modifyItem', onModifyItem);
+    bus.off('colour', onColour);
+    bus.off('withColour', onWithColour);
   };
 
   bus.emit('withCanvas', (canvas) => {
@@ -310,6 +330,8 @@ export default function makeControls(bus: Bus) {
   bus.on('select', onSelect);
   bus.on('eraseItem', onEraseItem);
   bus.on('modifyItem', onModifyItem);
+  bus.on('colour', onColour);
+  bus.on('withColour', onWithColour);
 
   return {
     kill

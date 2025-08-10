@@ -1,7 +1,9 @@
+"use client";
 
+import { ChangeEvent, useCallback } from "react";
 import { ColourSelectorControls } from "./hooks/useColourSelectorControls";
-import ColourPickerIcon from "./icons/ColourPickerIcon";
 import ColourWheelIcon from "./icons/ColourWheelIcon";
+import { ColourStateKey } from "../types/Controls";
 
 type ColourSelectorProps = Partial<ColourSelectorControls>;
 
@@ -10,33 +12,21 @@ export default function ColourSelector({
   background,
   setColour,
 }: ColourSelectorProps) {
+  const makeOnChange = function (key: ColourStateKey) {
+    return (event: ChangeEvent<HTMLInputElement>) => {
+      setColour?.(key, event.target.value);
+    }
+  };
+
   return (
     <menu className="colour-selector">
       <div className="colour-label">
         <ColourWheelIcon />
       </div>
       <div className="colour-selector-widget">
-        <button
-          onClick={() => console.log("förgrund")}
-        >
-          <ColourPickerIcon colour={foreground ?? "#000000"} />
-        </button>
-        <button
-          onClick={() => console.log("bakgrund")}
-        >
-          <ColourPickerIcon colour={background ?? "#ffffff"} />
-        </button>
+        <input type="color" value={foreground} onChange={makeOnChange('foreground')} />
+        <input type="color" value={background} onChange={makeOnChange('background')} />
       </div>
-      {/* {tools.map((tool, i) => ( */}
-      {/*   <button */}
-      {/*     name={tool.type} */}
-      {/*     onClick={() => setCurrentTool?.(tool.type)} */}
-      {/*     key={i} */}
-      {/*     className={tool.type === currentTool ? "active" : ""} */}
-      {/*   > */}
-      {/*     <tool.component /> */}
-      {/*   </button> */}
-      {/* ))} */}
     </menu>
   );
 }

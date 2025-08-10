@@ -19,6 +19,15 @@ export type ControlState = {
   hoveredItems: Set<Item>;
   interactItems: Set<Item>;
 }
+
+export type ColourStateKey = keyof ColourState;
+
+export type ColourState = {
+  foreground: string;
+  background: string;
+  user: string;
+}
+
 type KeyboardControlDispatch = [Keybind, ControlState, KeyboardEvent];
 type WheelControlDispatch = ['Mwd' | 'Mwu', ControlState, WheelEvent]
 type MouseControlDispatch = ['Lmb' | 'Rmb', ControlState, MouseEvent]
