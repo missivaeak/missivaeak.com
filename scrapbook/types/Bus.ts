@@ -4,8 +4,7 @@ import { Coordinates, Item } from "./Item";
 import { ZoomOptions } from "../workflow/makeView";
 import { ConnectionStatus } from "../components/ConnectionStatusHUD";
 import { ToolType } from "./Tools";
-import { ControlDispatch, ControlState, ContextMenuDescriptor } from "./Controls";
-import { ColourKey } from "../components/hooks/useColourSelectorControls";
+import { ControlDispatch, ControlState, ContextMenuDescriptor, ColourStateKey, StyleState, StyleStateKey } from "./Controls";
 
 export type EventMap = {
   instruction: [Instruction, InstructionDirection] | [Instruction];
@@ -31,8 +30,11 @@ export type EventMap = {
   tool: [ToolType];
   withTool: [(tool: ToolType) => void];
 
-  colour: [ColourKey, string];
+  colour: [ColourStateKey, string];
   withColour: [(colour: { foreground: string, background: string }) => void];
+
+  style: [StyleStateKey, boolean];
+  withStyle: [(style: StyleState) => void];
 
   select: [Set<Item>];
   withControlState: [(controlState: ControlState) => void];

@@ -1,6 +1,6 @@
 import { Item } from "../types/Item";
 import { Bus } from "../types/Bus";
-import { DEFAULT_COLOUR, PIXELS_PER_UNIT, TAU } from "../constants";
+import { DEFAULT_COLOUR, PIXELS_PER_UNIT, TAU, DEFAULT_BORDER_THICKNESS, DEFAULT_BORDER_COLOUR } from "../constants";
 
 export default function makeBrush(bus: Bus) {
   const onDrawItem = function (item: Item) {
@@ -24,8 +24,16 @@ export default function makeBrush(bus: Bus) {
         item.payload.height * PIXELS_PER_UNIT,
       )
 
-      context.fillStyle = item.colour ?? DEFAULT_COLOUR;
-      context.fill();
+      if (item.colour) {
+        context.fillStyle = item.colour;
+        context.fill();
+      }
+
+      if (item.secondaryColour) {
+        context.lineWidth = DEFAULT_BORDER_THICKNESS;
+        context.strokeStyle = item.secondaryColour ?? DEFAULT_BORDER_COLOUR;
+        context.stroke();
+      }
     })
   }
 
@@ -68,8 +76,17 @@ export default function makeBrush(bus: Bus) {
         0,
         360
       )
-      context.fillStyle = item.colour ?? DEFAULT_COLOUR;
-      context.fill();
+
+      if (item.colour) {
+        context.fillStyle = item.colour ?? DEFAULT_COLOUR;
+        context.fill();
+      }
+
+      if (item.secondaryColour) {
+        context.lineWidth = DEFAULT_BORDER_THICKNESS;
+        context.strokeStyle = item.secondaryColour ?? DEFAULT_BORDER_COLOUR;
+        context.stroke();
+      }
     });
   }
 

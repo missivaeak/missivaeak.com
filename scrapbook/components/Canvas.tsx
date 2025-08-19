@@ -6,7 +6,7 @@ import ConnectionStatusHUD from "./ConnectionStatusHUD";
 import ToolSelector from "./ToolSelector";
 import useScrapbook from "./hooks/useScrapbook";
 import ContextMenu from "./ContextMenu";
-import ColourSelector from "./ColourSelector";
+import StyleSelector from "./StyleSelector";
 
 export default function Canvas() {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
@@ -15,14 +15,14 @@ export default function Canvas() {
     connectionStatus,
     toolSelectorControls,
     contextMenuControls,
-    colourSelectorControls
+    styleSelectorControls
   } = useScrapbook(canvas);
 
   return (
     <>
       <div className="left-menu-drawer">
         <ToolSelector {...toolSelectorControls} />
-        <ColourSelector {...colourSelectorControls} />
+        <StyleSelector {...styleSelectorControls} />
       </div>
       <ZoomSlider {...zoomControls} />
       <ConnectionStatusHUD connectionStatus={connectionStatus} />

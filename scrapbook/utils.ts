@@ -225,3 +225,9 @@ export function getCircleBoundingBox(item: Item<'circle'>): BoundingBox {
     bottom: item.coordinates.y + item.payload.minorRadius
   };
 }
+
+export function parseStringBoolean(str: string | null) {
+  if (str === "true") return true;
+  if (str === "false") return false;
+  return null;
+}

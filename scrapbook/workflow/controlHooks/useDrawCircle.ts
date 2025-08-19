@@ -1,6 +1,6 @@
 import { Bus } from "@/scrapbook/types/Bus";
 import { ControlDispatch } from "@/scrapbook/types/Controls";
-import { Coordinates } from "@/scrapbook/types/Item";
+import { Coordinates, Item } from "@/scrapbook/types/Item";
 import { getRandomNiceColour } from "@/scrapbook/utils";
 import { v4 } from "uuid";
 
@@ -9,20 +9,23 @@ export default function useDrawCircle(bus: Bus) {
     const id = v4();
 
     bus.emit('withColour', (colour) => {
-      bus.emit('instruction', {
-        type: 'item.add',
-        item: {
-          id,
-          persist: true,
-          coordinates: startCoordinates,
-          rotation: 0,
-          colour: colour.foreground,
-          type: 'circle',
-          payload: {
-            minorRadius: 0,
-            majorRadius: 0
+      bus.emit('withStyle', (style) => {
+        bus.emit('instruction', {
+          type: 'item.add',
+          item: {
+            id,
+            persist: true,
+            coordinates: startCoordinates,
+            rotation: 0,
+            type: 'circle',
+            payload: {
+              minorRadius: 0,
+              majorRadius: 0
+            },
+            ...(style.fillEnabled && { colour: colour.foreground }),
+            ...(style.bordersEnabled && { secondaryColour: colour.background })
           }
-        }
+        });
       });
     });
 

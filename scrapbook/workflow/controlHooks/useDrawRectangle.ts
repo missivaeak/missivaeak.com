@@ -1,26 +1,28 @@
 import { Bus } from "@/scrapbook/types/Bus";
 import { ControlDispatch } from "@/scrapbook/types/Controls";
 import { Coordinates } from "@/scrapbook/types/Item";
-import { getRandomNiceColour, preventDefault } from "@/scrapbook/utils";
 import { v4 } from "uuid";
 
 export default function useDrawRectangle(bus: Bus) {
   const makeOnMouseMove = function (startCoordinates: Coordinates, id: string) {
     bus.emit('withColour', (colour) => {
-      bus.emit('instruction', {
-        type: 'item.add',
-        item: {
-          id,
-          persist: true,
-          coordinates: startCoordinates,
-          rotation: 0,
-          colour: colour.foreground,
-          type: 'rectangle',
-          payload: {
-            width: 0,
-            height: 0
+      bus.emit('withStyle', (style) => {
+        bus.emit('instruction', {
+          type: 'item.add',
+          item: {
+            id,
+            persist: true,
+            coordinates: startCoordinates,
+            rotation: 0,
+            type: 'rectangle',
+            payload: {
+              width: 0,
+              height: 0
+            },
+            ...(style.fillEnabled && { colour: colour.foreground }),
+            ...(style.bordersEnabled && { secondaryColour: colour.background }),
           }
-        }
+        });
       });
     });
 
@@ -40,7 +42,7 @@ export default function useDrawRectangle(bus: Bus) {
             },
             payload: {
               width: Math.abs(xDiff),
-              height: Math.abs(yDiff)
+              height: Math.abs(yDiff),
             }
           }
         });

@@ -28,6 +28,13 @@ export type ColourState = {
   user: string;
 }
 
+export type StyleStateKey = keyof StyleState;
+
+export type StyleState = {
+  fillEnabled: boolean;
+  bordersEnabled: boolean;
+}
+
 type KeyboardControlDispatch = [Keybind, ControlState, KeyboardEvent];
 type WheelControlDispatch = ['Mwd' | 'Mwu', ControlState, WheelEvent]
 type MouseControlDispatch = ['Lmb' | 'Rmb', ControlState, MouseEvent]

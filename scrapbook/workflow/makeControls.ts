@@ -1,7 +1,7 @@
 import { Bus } from "../types/Bus"
-import { createDashedRectangle, getItemBoundingBox, getRandomNiceColour, isKeybound, pointInItem, preventDefault } from "../utils";
+import { createDashedRectangle, getItemBoundingBox, getRandomNiceColour, isKeybound, parseStringBoolean, pointInItem, preventDefault } from "../utils";
 import { TOOL_DEFAULT } from "../constants";
-import { ColourState, ColourStateKey, ControlState } from "../types/Controls";
+import { ColourState, ColourStateKey, ControlState, StyleState, StyleStateKey } from "../types/Controls";
 import { isToolType, ToolType, toolTypes } from "../types/Tools";
 import useZoom from "./controlHooks/useZoom";
 import useDrawCircle from "./controlHooks/useDrawCircle";
@@ -13,7 +13,6 @@ import { Item } from "../types/Item";
 import { v4 } from "uuid";
 import useClearSelection from "./controlHooks/useClearSelection";
 import useMoveItems from "./controlHooks/useMoveItems";
-import { Instruction } from "../types/Instruction";
 import useRemoveItems from "./controlHooks/useRemoveItems";
 
 export default function makeControls(bus: Bus) {
@@ -21,6 +20,8 @@ export default function makeControls(bus: Bus) {
   const storedForegroundColour = localStorage.getItem('foregroundColour');
   const storedBackgroundColour = localStorage.getItem('backgroundColour');
   const storedUserColour = localStorage.getItem('userColour');
+  const storedFillEnabled = parseStringBoolean(localStorage.getItem('fillEnabledStyle'));
+  const storedBordersEnabled = parseStringBoolean(localStorage.getItem('bordersEnabledStyle'));
   const controlState: ControlState = {
     tool: isToolType(storedTool) ? storedTool : TOOL_DEFAULT,
     action: 'none',
@@ -37,6 +38,10 @@ export default function makeControls(bus: Bus) {
     background: storedBackgroundColour ?? '#ffffff',
     foreground: storedForegroundColour ?? '#000000',
     user: storedUserColour ?? getRandomNiceColour()
+  }
+  const styleState: StyleState = {
+    fillEnabled: storedFillEnabled ?? true,
+    bordersEnabled: storedBordersEnabled ?? true
   }
   const itemSelection = new Map<string, [string, string, string, string]>();
 
@@ -277,6 +282,16 @@ export default function makeControls(bus: Bus) {
     callback(colourState)
   };
 
+  const onStyle = function (key: StyleStateKey, style: boolean) {
+    styleState[key] = style;
+
+    localStorage.setItem(`${key}Style`, JSON.stringify(style));
+  }
+
+  const onWithStyle = function (callback: (style: StyleState) => void) {
+    callback(styleState);
+  };
+
   const affordances = [
     usePan(bus),
     useZoom(bus),
@@ -311,6 +326,8 @@ export default function makeControls(bus: Bus) {
     bus.off('modifyItem', onModifyItem);
     bus.off('colour', onColour);
     bus.off('withColour', onWithColour);
+    bus.off('style', onStyle);
+    bus.off('withStyle', onWithStyle);
   };
 
   bus.emit('withCanvas', (canvas) => {
@@ -332,6 +349,8 @@ export default function makeControls(bus: Bus) {
   bus.on('modifyItem', onModifyItem);
   bus.on('colour', onColour);
   bus.on('withColour', onWithColour);
+  bus.on('style', onStyle);
+  bus.on('withStyle', onWithStyle);
 
   return {
     kill
