@@ -3,15 +3,11 @@
 import { useLanguageStore } from "@/store/store";
 import { modulo } from "@/utils/utils";
 import {
-  JSX,
-  RefObject,
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import MieVs from "./MieVs";
 import Scooter from "./Scooter";
 import Survey from "./Survey";
 import Scrollable, {
@@ -20,8 +16,6 @@ import Scrollable, {
   ScrollableSignal,
 } from "./Scrollable";
 import WebGPU from "./WebGPU";
-
-type Props = {};
 
 type Project = {
   key: string;
@@ -38,14 +32,14 @@ export type AnimationDispatch = {
 };
 
 function withTitle(title: string) {
-  return ({ ref, style }: ScrollableElementProps) => (
-    <h3 className="project-header-title-item" ref={ref} style={style}>
+  return function Title({ ref, style }: ScrollableElementProps) {
+    return <h3 className="project-header-title-item" ref={ref} style={style}>
       {title}
     </h3>
-  );
+  };
 }
 
-export default function ProjectPage({}: Props) {
+export default function ProjectPage() {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
   const [webgpuSignal, setWebgpuSignal] = useState<ScrollableSignal>("in-left");
   const [scooterSignal, setScooterSignal] =
@@ -91,7 +85,7 @@ export default function ProjectPage({}: Props) {
         from: offset > 0 ? "right" : "left",
       });
     },
-    [project]
+    [project, projects]
   );
   const language = useLanguageStore((state) => state.language);
 
@@ -119,7 +113,7 @@ export default function ProjectPage({}: Props) {
         break;
       }
     }
-  }, [dispatch]);
+  }, [dispatch, projects]);
 
   return (
     <>

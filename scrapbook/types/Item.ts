@@ -27,7 +27,7 @@ export type CommonItem = {
   rotation: number;
   persist?: boolean;
   colour?: string;
-  secondaryColour: string;
+  secondaryColour?: string;
   collision?: Collision;
 }
 

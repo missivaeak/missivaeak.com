@@ -1,5 +1,3 @@
-import { AddInstruction, ModifyInstruction } from "@/scrapbook/types/Instruction";
-import { Item, ItemType } from "@/scrapbook/types/Item";
 import { AssertionError } from "assert";
 
 export function modulo(a: number, b: number) {
@@ -49,7 +47,7 @@ export function guardNull<T extends unknown>(value: T[]): asserts value is NonNu
 export function guardNull<T extends unknown>(value: T): asserts value is NonNullable<T>
 export function guardNull<T extends unknown>(value: T) {
   if (value === null || value === undefined) {
-    throw new AssertionError({message:`${value} is nullish`})
+    throw new AssertionError({ message: `${value} is nullish` })
   }
 }
 
