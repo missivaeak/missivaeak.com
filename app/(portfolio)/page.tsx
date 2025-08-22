@@ -7,7 +7,6 @@ import { useMemo } from "react";
 import { faCircleArrowRight } from "@fortawesome/free-solid-svg-icons/faCircleArrowRight";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-const projectsUrl = "/projects";
 const myEmail = "mailto:adamesbj@gmail.com";
 
 export default function RootPage() {
@@ -27,8 +26,8 @@ export default function RootPage() {
             />
 
             <p style={{ textAlign: "end" }}>
-              I'm trained as a web developer at Blekinge Institude of Technology
-              and I'm currently working as a fullstack developer at{" "}
+              I&apos;m trained as a web developer at Blekinge Institude of Technology
+              and I&apos;m currently working as a fullstack developer at{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
@@ -63,7 +62,7 @@ export default function RootPage() {
         );
       }
     }
-  }, [language]);
+  }, [language, router]);
 
   return (
     <>

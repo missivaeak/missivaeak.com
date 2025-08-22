@@ -1,12 +1,10 @@
 "use client";
 import { useLanguageStore, useModalStore } from "@/store/store";
 import { getFullsizeImageUrl } from "@/utils/utils";
-import { MouseEvent, RefObject, useCallback, useMemo } from "react";
+import { MouseEvent, useCallback, useMemo } from "react";
 import { ScrollableElementProps } from "./Scrollable";
 
-type Props = {};
-
-export default function Survey({ ref, style }: Props & ScrollableElementProps) {
+export default function Scooter({ ref, style }: ScrollableElementProps) {
   const language = useLanguageStore((state) => state.language);
   const body = useMemo(() => {
     switch (language) {
@@ -21,7 +19,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
             <p>
               Frontend website in React and mobile app in ReactNative. Backend
               REST API and WebSocket in NodeJS. Simulation was made through
-              scripted bot ran i Docker containers.
+              scripted bot ran in Docker containers.
             </p>
             <p>
               <a href="https://github.com/orgs/best-scooter/repositories">
@@ -59,7 +57,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
     (event: MouseEvent) => {
       if (event.target instanceof HTMLImageElement) {
         const url = getFullsizeImageUrl(event.target.src);
-        updateModal(<img src={url} />);
+        updateModal(<img src={url} alt="Project full size image" />);
       }
     },
     [updateModal]
@@ -70,10 +68,10 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
-        <img src="/img/thumbnail/bestscooter1.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/bestscooter2.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/bestscooter3.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/bestscooter4.jpg" onClick={imageToModal} />
+        <img src="/img/thumbnail/bestscooter1.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/bestscooter2.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/bestscooter3.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/bestscooter4.jpg" onClick={imageToModal} alt="Project thumbnail" />
       </div>
     </div>
   );

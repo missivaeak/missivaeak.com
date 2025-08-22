@@ -1,3 +1,5 @@
+import { AssertionError } from "assert";
+
 export function modulo(a: number, b: number) {
   return ((a % b) + b) % b;
 }
@@ -27,7 +29,7 @@ export function wait(seconds: number) {
 }
 
 const english = ["Portfolio", "Projects", "Next", "Previous", "WebGPU"];
-const swedish = ["Portfolio", "Projekt", "Nästa", "Föregående", "WebGPU"];
+const swedish = ["Portfölj", "Projekt", "Nästa", "Föregående", "WebGPU"];
 
 export function toEnglish(swedish: string) {
   const index = swedish.indexOf(swedish);
@@ -40,3 +42,12 @@ export function toSwedish(english: string) {
 
   return swedish[index] ?? english;
 }
+
+export function guardNull<T extends unknown>(value: T[]): asserts value is NonNullable<T>[]
+export function guardNull<T extends unknown>(value: T): asserts value is NonNullable<T>
+export function guardNull<T extends unknown>(value: T) {
+  if (value === null || value === undefined) {
+    throw new AssertionError({ message: `${value} is nullish` })
+  }
+}
+

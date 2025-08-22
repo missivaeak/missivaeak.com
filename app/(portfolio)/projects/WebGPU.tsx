@@ -1,12 +1,10 @@
 "use client";
 import { useLanguageStore, useModalStore } from "@/store/store";
 import { getFullsizeImageUrl } from "@/utils/utils";
-import { MouseEvent, RefObject, useCallback, useMemo } from "react";
+import { MouseEvent, useCallback, useMemo } from "react";
 import { ScrollableElementProps } from "./Scrollable";
 
-type Props = {};
-
-export default function WebGPU({ ref, style }: Props & ScrollableElementProps) {
+export default function WebGPU({ ref, style }: ScrollableElementProps) {
   const language = useLanguageStore((state) => state.language);
   const body = useMemo(() => {
     switch (language) {
@@ -69,7 +67,7 @@ export default function WebGPU({ ref, style }: Props & ScrollableElementProps) {
     (event: MouseEvent) => {
       if (event.target instanceof HTMLImageElement) {
         const url = getFullsizeImageUrl(event.target.src);
-        updateModal(<img src={url} />);
+        updateModal(<img src={url} alt="Project full size image" />);
       }
     },
     [updateModal]
@@ -80,10 +78,10 @@ export default function WebGPU({ ref, style }: Props & ScrollableElementProps) {
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
-        <img src="/img/thumbnail/webgpu1.png" onClick={imageToModal} />
-        <img src="/img/thumbnail/webgpu2.png" onClick={imageToModal} />
-        <img src="/img/thumbnail/webgpu3.png" onClick={imageToModal} />
-        <img src="/img/thumbnail/webgpu4.png" onClick={imageToModal} />
+        <img src="/img/thumbnail/webgpu1.png" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/webgpu2.png" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/webgpu3.png" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/webgpu4.png" onClick={imageToModal} alt="Project thumbnail" />
       </div>
     </div>
   );

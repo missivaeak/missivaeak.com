@@ -4,9 +4,7 @@ import { getFullsizeImageUrl } from "@/utils/utils";
 import { MouseEvent, useCallback, useMemo } from "react";
 import { ScrollableElementProps } from "./Scrollable";
 
-type Props = {};
-
-export default function Survey({ ref, style }: Props & ScrollableElementProps) {
+export default function MieVs({ ref, style }: ScrollableElementProps) {
   const language = useLanguageStore((state) => state.language);
   const body = useMemo(() => {
     switch (language) {
@@ -15,7 +13,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
           <>
             <p>
               This is a mobile app of a kind of communication aid called Visual
-              Scenes. It's targeted to help people who cannot talk on their own.
+              Scenes. It&apos;s targeted to help people who cannot talk on their own.
               Created as a hobby project. Link to{" "}
               <a href="https://apps.apple.com/us/app/snap-scene/id1057732816">
                 another example
@@ -55,7 +53,7 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
     (event: MouseEvent) => {
       if (event.target instanceof HTMLImageElement) {
         const url = getFullsizeImageUrl(event.target.src);
-        updateModal(<img src={url} />);
+        updateModal(<img src={url} alt="Project fullsize image" />);
       }
     },
     [updateModal]
@@ -66,10 +64,10 @@ export default function Survey({ ref, style }: Props & ScrollableElementProps) {
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
-        <img src="/img/thumbnail/mie-vs1.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/mie-vs2.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/mie-vs3.jpg" onClick={imageToModal} />
-        <img src="/img/thumbnail/mie-vs4.jpg" onClick={imageToModal} />
+        <img src="/img/thumbnail/mie-vs1.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/mie-vs2.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/mie-vs3.jpg" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/mie-vs4.jpg" onClick={imageToModal} alt="Project thumbnail" />
       </div>
     </div>
   );
