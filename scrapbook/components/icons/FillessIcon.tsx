@@ -1,5 +1,6 @@
 export default function FillessIcon() {
   return <svg
+    className="icon"
     width="1em"
     height="1em"
     viewBox="0 0 24 24"

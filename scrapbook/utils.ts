@@ -1,8 +1,6 @@
-import { v4 } from "uuid";
 import { Keybind, keybinds } from "./types/Controls";
 import { ItemAddInstruction, ItemModifyInstruction } from "./types/Instruction";
 import { Coordinates, Item, ItemType } from "./types/Item";
-import { start } from "repl";
 
 export function hasItemType<T extends ItemType>(instruction: ItemAddInstruction, itemType: T): instruction is ItemAddInstruction<Item<T>>
 export function hasItemType<T extends ItemType>(instruction: ItemModifyInstruction, itemType: T): instruction is ItemModifyInstruction<Item<T>>

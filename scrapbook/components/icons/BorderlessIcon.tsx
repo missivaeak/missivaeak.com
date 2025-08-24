@@ -1,5 +1,6 @@
 export default function BorderlessIcon() {
   return <svg
+    className="icon"
     fill="#000000"
     width="1em"
     height="1em"
