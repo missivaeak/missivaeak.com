@@ -2,11 +2,13 @@ import { v4 } from "uuid";
 import { Bus } from "../types/Bus";
 import { Instruction, InstructionDirection } from "../types/Instruction";
 import { THROTTLE } from "../constants";
+import { SCRAPBOOK_WS_SERVER } from "../envVars";
 
 export default function makeSocket(bus: Bus) {
   const hydrationQueries = ["item", "chat", "note"].map(query => ({ type: 'query', query }))
   const deferredModifyInstructions = new Map<string, Instruction<'item.modify'>>();
   const unsentInstructions = new Set<Instruction>();
+  let token: string;
   let socket: WebSocket;
 
   const pulse = setInterval(() => {
@@ -25,7 +27,7 @@ export default function makeSocket(bus: Bus) {
   };
 
   const connect = function () {
-    const socket = new WebSocket('ws://localhost:8080')
+    const socket = new WebSocket(SCRAPBOOK_WS_SERVER, token)
 
     socket.addEventListener('open', onOpen)
     socket.addEventListener('close', onClose)
@@ -134,7 +136,12 @@ export default function makeSocket(bus: Bus) {
 
   bus.on('instruction', onInstructionOffline);
 
-  socket = connect();
+  fetch('/api/scrapbook-token').then((res: Response) => {
+    return res.json();
+  }).then((body: any) => {
+    token = body?.token || '';
+    socket = connect();
+  });
 
   return { kill };
 }
