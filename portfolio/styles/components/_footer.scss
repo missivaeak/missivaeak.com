@@ -5,7 +5,7 @@
 @use '../vars';
 
 .footer {
-    background: vars.$main-background-fallback;
+    // background: vars.$main-background-fallback;
     height: vars.$footer-height;
     width: 100%;
     display: flex;
