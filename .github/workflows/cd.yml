@@ -10,8 +10,6 @@ jobs:
     steps:
     - name: executing remote ssh commands using password
       uses: appleboy/ssh-action@master
-      env:
-        NEXT_PUBLIC_SCRAPBOOK_WS_SERVER: "wss://scrapbook-ws.missivaeak.com:3001"
       with:
         host: ${{ secrets.SSH_IP }}
         username: ${{ secrets.SSH_USERNAME }}
@@ -21,5 +19,5 @@ jobs:
           git fetch origin
           git clean -df
           git pull
-          npm run build
+          NEXT_PUBLIC_SCRAPBOOK_WS_SERVER=wss://scrapbook-ws.missivaeak.com:3001 npm run build
           pm2 restart www.missivaeak.com
