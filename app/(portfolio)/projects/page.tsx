@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import Scooter from "./Scooter";
+// import Scooter from "./Scooter";
 import Survey from "./Survey";
 import Scrollable, {
   ScrollableElement,
@@ -16,6 +16,7 @@ import Scrollable, {
   ScrollableSignal,
 } from "./Scrollable";
 import WebGPU from "./WebGPU";
+import Scrapbook from "./Scrapbook";
 
 type Project = {
   key: string;
@@ -41,26 +42,21 @@ function withTitle(title: string) {
 
 export default function ProjectPage() {
   const [dispatch, setDispatch] = useState<AnimationDispatch | null>();
-  const [webgpuSignal, setWebgpuSignal] = useState<ScrollableSignal>("in-left");
-  const [scooterSignal, setScooterSignal] =
-    useState<ScrollableSignal>("out-right");
+  const [scrapbookSignal, setScrapbookSignal] =
+    useState<ScrollableSignal>("in-left");
+  const [webgpuSignal, setWebgpuSignal] = useState<ScrollableSignal>("out-right");
+  // const [scooterSignal, setScooterSignal] =
+  //   useState<ScrollableSignal>("out-right");
   const [surveySignal, setSurveySignal] =
     useState<ScrollableSignal>("out-right");
   const projects: Project[] = useMemo(
     () => [
       {
-        key: "webgpu",
-        title: "webgpu",
-        component: WebGPU,
-        signaller: setWebgpuSignal,
-        signal: webgpuSignal,
-      },
-      {
-        key: "scooter",
-        title: "best scooter",
-        component: Scooter,
-        signaller: setScooterSignal,
-        signal: scooterSignal,
+        key: "scrapbook",
+        title: "scrapbook",
+        component: Scrapbook,
+        signaller: setScrapbookSignal,
+        signal: scrapbookSignal,
       },
       {
         key: "survey",
@@ -69,8 +65,22 @@ export default function ProjectPage() {
         signaller: setSurveySignal,
         signal: surveySignal,
       },
+      {
+        key: "webgpu",
+        title: "webgpu",
+        component: WebGPU,
+        signaller: setWebgpuSignal,
+        signal: webgpuSignal,
+      },
+      // {
+      //   key: "scooter",
+      //   title: "best scooter",
+      //   component: Scooter,
+      //   signaller: setScooterSignal,
+      //   signal: scooterSignal,
+      // },
     ],
-    [webgpuSignal, scooterSignal, surveySignal]
+    [webgpuSignal, scrapbookSignal, surveySignal]
   );
   const [project, setProject] = useState<Project>(projects[0]);
   const navigateProject = useCallback(

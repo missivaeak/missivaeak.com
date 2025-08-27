@@ -109,7 +109,7 @@ export default function makeSocket(bus: Bus) {
     try {
       socket.send(JSON.stringify(instruction));
     } catch (e) {
-      console.error("Error sending instruction to websocket server:", e);
+      // console.error("Error sending instruction to websocket server:", e);
       onInstructionOffline(instruction, direction);
     }
   }
@@ -128,6 +128,7 @@ export default function makeSocket(bus: Bus) {
 
     bus.emit('connectionStatusUpdate', { online: false });
     bus.off('instruction', onInstruction);
+    bus.off('instruction', onInstructionOffline);
     bus.on('instruction', onInstructionOffline);
 
     socket.close()

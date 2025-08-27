@@ -113,6 +113,10 @@
         object-fit: cover;
         object-position: 50% 0%;
         cursor: pointer;
+
+        &.desaturate {
+          filter: saturate(80%);
+        }
       }
     }
   }
