@@ -8,17 +8,14 @@ main {
   width: max(min(vars.$main-width, 100vw), vars.$main-min-width);
   min-height: 100vh;
   background: vars.$main-background-fallback;
+  backdrop-filter: blur(10px);
   box-shadow: vars.$main-shadow;
   overflow-x: hidden;
   overflow-y: scroll;
   scrollbar-width: none;
   gap: vars.$main-gap;
 
-  // background: #fff3;
-  backdrop-filter: blur(10px);
 
-  // display: flex;
-  // flex-flow: column nowrap;
 
   .main-body {
     flex-grow: 1;
