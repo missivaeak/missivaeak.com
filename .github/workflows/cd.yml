@@ -1,0 +1,26 @@
+name: Remote SSH
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      env:
+        NEXT_PUBLIC_SCRAPBOOK_WS_SERVER: "wss://scrapbook-ws.missivaeak.com:3001"
+      with:
+        host: ${{ secrets.IP }}
+        username: ${{ secrets.USER }}
+        password: ${{ secrets.PRIVATE_KEY }}
+        port: ${{ secrets.PORT }}
+        script: |
+          cd missivaeak.com
+          git fetch origin
+          git clean -df
+          ${{ secrets.SCRIPT}}
+          npm run build
+          pm2 restart www.missivaeak.com
