@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { faCircleArrowRight } from "@fortawesome/free-solid-svg-icons/faCircleArrowRight";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { config } from '@fortawesome/fontawesome-svg-core';
+
+config.autoAddCss = false;
 
 const myEmail = "mailto:adamesbj@gmail.com";
 
