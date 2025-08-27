@@ -78,10 +78,10 @@ export default function WebGPU({ ref, style }: ScrollableElementProps) {
       <div className="half-width">{body}</div>
 
       <div className="half-width images">
-        <img src="/img/thumbnail/webgpu1.png" onClick={imageToModal} alt="Project thumbnail" />
-        <img src="/img/thumbnail/webgpu2.png" onClick={imageToModal} alt="Project thumbnail" />
-        <img src="/img/thumbnail/webgpu3.png" onClick={imageToModal} alt="Project thumbnail" />
-        <img src="/img/thumbnail/webgpu4.png" onClick={imageToModal} alt="Project thumbnail" />
+        <img src="/img/thumbnail/webgpu1.png" onClick={imageToModal} alt="Project thumbnail" className="desaturate" />
+        <img src="/img/thumbnail/webgpu2.png" onClick={imageToModal} alt="Project thumbnail" className="desaturate" />
+        <img src="/img/thumbnail/webgpu3.png" onClick={imageToModal} alt="Project thumbnail" className="desaturate" />
+        <img src="/img/thumbnail/webgpu4.png" onClick={imageToModal} alt="Project thumbnail" className="desaturate" />
       </div>
     </div>
   );
