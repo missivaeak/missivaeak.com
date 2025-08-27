@@ -44,7 +44,6 @@ export default function Scrollable({
   }, [signal]);
 
   if (signal === "unmounted") {
-    console.log("unmounted");
     return (
       <CSSTransition
         nodeRef={nodeRef}
