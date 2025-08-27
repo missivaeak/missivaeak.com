@@ -10,11 +10,15 @@ main {
   background: vars.$main-background-fallback;
   box-shadow: vars.$main-shadow;
   overflow-x: hidden;
-  overflow-y: visible;
-
-  display: flex;
-  flex-flow: column nowrap;
+  overflow-y: scroll;
+  scrollbar-width: none;
   gap: vars.$main-gap;
+
+  // background: #fff3;
+  backdrop-filter: blur(10px);
+
+  // display: flex;
+  // flex-flow: column nowrap;
 
   .main-body {
     flex-grow: 1;
