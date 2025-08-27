@@ -11,8 +11,8 @@ type LanguageStore = {
 }
 
 export const useLanguageStore = create<LanguageStore>((set) => ({
-  language: 'sv',
-  updateLanguage: (language) => set(() => ({language})),
+  language: 'en',
+  updateLanguage: (language) => set(() => ({ language })),
   toggleLanguage: () => set((state) => ({
     language: state.language === 'sv' ? 'en' : 'sv'
   }))
@@ -26,6 +26,6 @@ type ModalStore = {
 
 export const useModalStore = create<ModalStore>((set) => ({
   content: null,
-  updateContent: (content: ReactElement | null) => set(() => ({content})),
-  closeModal: () => set(() => ({content: null}))
+  updateContent: (content: ReactElement | null) => set(() => ({ content })),
+  closeModal: () => set(() => ({ content: null }))
 }))
