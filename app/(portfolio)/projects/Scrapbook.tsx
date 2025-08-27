@@ -18,13 +18,13 @@ export default function Scrapbook({ ref, style }: ScrollableElementProps) {
 
             <p>
               It supports drawing rectangles
-              and circles of any colour, fill and borders. You can move or delete shapes added.
+              and circles of any colour, fill and borders. Users can move or delete shapes added.
               All of this is shared with anyone on the app at the same and also retained indefinietly.
             </p>
 
             <p>
               The app uses the Canvas API to draw everything on the painting surface. The scrapbook
-              state and updates are shared with users through a websocket server an SQLite database.
+              state and updates are shared with users through a websocket server with an SQLite database.
             </p>
           </>
         );
@@ -33,8 +33,19 @@ export default function Scrapbook({ ref, style }: ScrollableElementProps) {
         return (
           <>
             <p>
-              beskrivning
-              <a href="/scrapbook">missivaeak.se/scrapbook</a>
+              Detta är en delat, beständig webb-app för att rita former.
+              Testa appen på{" "}<a href="/scrapbook">missivaeak.se/scrapbook</a>.
+            </p>
+
+            <p>
+              Appen stödjer att rita rektanglar och cirklar med valfri färg, ifylld eller med border.
+              Dessutom kan användare flytta eller ta bort former. Allt detta delas med andra som använder appen samtidigt
+              samt sparas tills vidare.
+            </p>
+
+            <p>
+              För att åstadkomma detta används Canvas API för att rita till ritytan. Ritytans state och
+              uppdateringar delas mellan användare genom en websocket-server som använder en SQLite-databas.
             </p>
           </>
         );
