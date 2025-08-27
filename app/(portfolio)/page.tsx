@@ -29,13 +29,13 @@ export default function RootPage() {
             />
 
             <p style={{ textAlign: "end" }}>
-              I&apos;m trained as a web developer at Blekinge Institude of Technology
+              I went to Blekinge Institude of Technology for my education as a web developer
               and I&apos;m currently working as a fullstack developer at{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
             <p>
-              Get in touch through my <a href={myEmail}>e-mail</a> if you have
+              Get <a href={myEmail}>in touch</a> if you have
               any questions at all.
             </p>
           </>
