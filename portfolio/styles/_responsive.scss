@@ -28,11 +28,6 @@
     padding: 0 5px;
   }
 
-  .bg-graphic-bottom,
-  .bg-graphic-top {
-    display: none;
-  }
-
   html {
     font-size: 95%;
   }
@@ -74,10 +69,6 @@
 }
 
 @media only screen and (max-width: 370px) {
-  // .header {
-  //   margin: 0;
-  // }
-
   html {
     font-size: 75%;
   }

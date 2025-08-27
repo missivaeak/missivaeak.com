@@ -1,12 +1,10 @@
 @use "../vars";
 
-$skew-padding-correction: vars.$magic-number * 0.2;
-
 .call-to-action {
   align-self: center;
   height: vars.$magic-number * 1.4;
-  padding-left: vars.$magic-number * 0.3 + $skew-padding-correction;
-  padding-right: vars.$magic-number * 0.3 + $skew-padding-correction;
+  padding-left: vars.$magic-number * 0.5;
+  padding-right: vars.$magic-number * 0.5;
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
