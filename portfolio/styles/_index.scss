@@ -18,3 +18,6 @@
 @use "components/call-to-action";
 
 @use "responsive";
+
+// fixes FOUC by importing css here and disabling it in react (autoAddCss = false)
+@use 'node_modules/@fortawesome/fontawesome-svg-core/styles';
