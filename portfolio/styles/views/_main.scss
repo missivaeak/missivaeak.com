@@ -5,7 +5,7 @@
 @use "../vars";
 
 main {
-  width: max(min(vars.$main-width, 100vw), vars.$main-min-width);
+  width: 100vw;
   min-height: 100vh;
   background: vars.$main-background-fallback;
   backdrop-filter: blur(10px);
@@ -15,22 +15,26 @@ main {
   scrollbar-width: none;
   gap: vars.$main-gap;
 
-
+  > * {
+    padding-left: vars.$magic-number;
+    padding-right: vars.$magic-number;
+    margin-left: auto;
+    margin-right: auto;
+    width: vars.$main-width-minmax;
+  }
 
   .main-body {
     flex-grow: 1;
-    margin: 0 vars.$magic-number * 1;
+    display: flex;
+    flex-flow: column nowrap;
   }
 
   .lang-toggle {
-    margin: 0 5px;
+    margin-top: vars.$magic-number * 0.3;
+    width: 100%;
     height: vars.$header-space-above;
     display: flex;
     justify-content: end;
   }
 }
 
-.main-body {
-  display: flex;
-  flex-flow: column nowrap;
-}

@@ -62,13 +62,15 @@ h4 {
 
 p,
 a,
-label {
+label,
+span {
   font-size: vars.$base-font-size;
   font-family: 'Josefin Sans', sans-serif;
   color: vars.$text-colour-body;
   font-weight: vars.$base-font-weight;
-  // text-align: justify;
+}
 
+p, a, label {
   &:not(:last-child) {
     margin-bottom: vars.$magic-number;
   }

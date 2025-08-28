@@ -9,14 +9,16 @@ import LanguageToggle from "@/portfolio/components/LanguageToggle";
 import Modal from "@/portfolio/components/Modal";
 import { PropsWithChildren } from "react";
 
-const kumbhSans = Kumbh_Sans({
+export const kumbhSans = Kumbh_Sans({
   variable: "--font-kumbh-sans",
   subsets: ["latin"],
+  preload: true
 });
 
-const josefinSans = Josefin_Sans({
+export const josefinSans = Josefin_Sans({
   variable: "--font-josefin-sans",
   subsets: ["latin"],
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -27,7 +29,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en">
       <body
-        className={`${kumbhSans.variable} ${josefinSans.variable} antialiased`}
+        className={`${josefinSans.className} antialiased`}
       >
         <div id="app">
           <GraphicBgTop />

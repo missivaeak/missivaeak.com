@@ -49,8 +49,10 @@
 .header {
   display: flex;
   flex-flow: row nowrap;
-  margin: 0 10px vars.$header-space-under 10px;
   height: vars.$header-height;
+  width: 100%;
+
+  margin-bottom: vars.$header-space-under;
 
   #left-title-container,
   #right-title-container {
