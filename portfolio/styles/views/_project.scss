@@ -83,6 +83,7 @@
   }
 
   .project-body {
+    min-height: 672px;
     margin: vars.$magic-number * 0.5 0;
     width: 300%;
     display: flex;
