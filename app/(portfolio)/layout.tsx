@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Josefin_Sans, Kumbh_Sans } from "next/font/google";
 import Header from "@/portfolio/components/Header";
 import Footer from "@/portfolio/components/Footer";
@@ -9,13 +9,13 @@ import LanguageToggle from "@/portfolio/components/LanguageToggle";
 import Modal from "@/portfolio/components/Modal";
 import { PropsWithChildren } from "react";
 
-export const kumbhSans = Kumbh_Sans({
-  variable: "--font-kumbh-sans",
-  subsets: ["latin"],
-  preload: true
-});
+// const kumbhSans = Kumbh_Sans({
+//   variable: "--font-kumbh-sans",
+//   subsets: ["latin"],
+//   preload: true
+// });
 
-export const josefinSans = Josefin_Sans({
+const josefinSans = Josefin_Sans({
   variable: "--font-josefin-sans",
   subsets: ["latin"],
   preload: true,
@@ -24,6 +24,15 @@ export const josefinSans = Josefin_Sans({
 export const metadata: Metadata = {
   title: "Adam Esbjörnsson . Portfolio",
 };
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  // Also supported but less commonly used
+  // interactiveWidget: 'resizes-visual',
+}
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
