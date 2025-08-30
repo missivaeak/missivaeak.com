@@ -9,11 +9,11 @@ import LanguageToggle from "@/portfolio/components/LanguageToggle";
 import Modal from "@/portfolio/components/Modal";
 import { PropsWithChildren } from "react";
 
-// const kumbhSans = Kumbh_Sans({
-//   variable: "--font-kumbh-sans",
-//   subsets: ["latin"],
-//   preload: true
-// });
+const kumbhSans = Kumbh_Sans({
+  variable: "--font-kumbh-sans",
+  subsets: ["latin"],
+  preload: true
+});
 
 const josefinSans = Josefin_Sans({
   variable: "--font-josefin-sans",
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en">
       <body
-        className={`${josefinSans.className} antialiased`}
+        className={`${josefinSans.className} ${kumbhSans.className} antialiased`}
       >
         <div id="app">
           <GraphicBgTop />
