@@ -3,7 +3,7 @@
  */
 @use "vars";
 
-@media only screen and (max-width: 810) {
+@media only screen and (max-width: 810px) {
   .header {
     flex-direction: column-reverse;
     height: vars.$header-height * 2;
