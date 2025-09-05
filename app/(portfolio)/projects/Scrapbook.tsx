@@ -13,7 +13,7 @@ export default function Scrapbook({ ref, style }: ScrollableElementProps) {
           <>
             <p>
               This is a shared and persistent painting web app.
-              Try it out at{" "}<a href="/scrapbook">missivaeak.se/scrapbook</a>.
+              Try it out at{" "}<a href="/scrapbook">missivaeak.com/scrapbook</a>.
             </p>
 
             <p>
@@ -34,7 +34,7 @@ export default function Scrapbook({ ref, style }: ScrollableElementProps) {
           <>
             <p>
               Detta är en delat, beständig webb-app för att rita former.
-              Testa appen på{" "}<a href="/scrapbook">missivaeak.se/scrapbook</a>.
+              Testa appen på{" "}<a href="/scrapbook">missivaeak.com/scrapbook</a>.
             </p>
 
             <p>
