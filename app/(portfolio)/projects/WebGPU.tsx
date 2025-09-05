@@ -49,7 +49,7 @@ export default function WebGPU({ ref, style }: ScrollableElementProps) {
             <p>
               Världen genereras programmatiskt från Perlinbrus och ett fåtal
               texturer. Kolla in projeketet på{" "}
-              <a href="/webgpu">missivaeak.se/webgpu</a>, prova att justera
+              <a href="/webgpu">missivaeak.com/webgpu</a>, prova att justera
               några av parametrarna i debug-verktyget.
             </p>
 
