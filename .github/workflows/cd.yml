@@ -23,5 +23,6 @@ jobs:
           git fetch origin
           git clean -df
           git pull
+          git ci
           NEXT_PUBLIC_SCRAPBOOK_WS_SERVER=wss://scrapbook-ws.missivaeak.com:3001 npm run build
           pm2 restart www.missivaeak.com
