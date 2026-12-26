@@ -29,8 +29,8 @@ export default function RootPage() {
             />
 
             <p style={{ textAlign: "end" }}>
-              I went to Blekinge Institude of Technology for my education as a web developer
-              and I&apos;m currently working as a fullstack developer at{" "}
+              I went to Blekinge Institute of Technology for my education as a web developer
+              and I&apos;m currently working as Team Lead at{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
@@ -54,7 +54,7 @@ export default function RootPage() {
 
             <p style={{ textAlign: "end" }}>
               Jag är utbildad webbprogrammerare från Blekinge Tekniska Högskola
-              och arbetar som fullstack-utvecklare hos{" "}
+              och arbetar som Team Lead hos{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
