@@ -14,7 +14,7 @@
     "@gsap/react": "^2.1.2",
     "@tstelzer/zufall": "^1.2.0",
     "@types/react-transition-group": "^4.4.12",
-    "gl-matrix": "^3.4.3",
+    "gl-matrix": "^3.4.4",
     "gsap": "^3.12.7",
     "jsonwebtoken": "^9.0.2",
     "next": "15.5.31",
