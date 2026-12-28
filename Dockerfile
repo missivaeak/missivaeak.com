@@ -3,7 +3,6 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-fund --no-audit
 COPY . .
-ARG NEXT_PUBLIC_SCRAPBOOK_WS_SERVER=wss://scrapbook-ws.missivaeak.com
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
