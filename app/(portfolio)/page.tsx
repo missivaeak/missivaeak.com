@@ -1,12 +1,12 @@
 "use client";
 
-import CallToAction from "@/portfolio/components/CallToAction";
-import { useLanguageStore } from "@/store/store";
-import { useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { config } from "@fortawesome/fontawesome-svg-core";
 import { faCircleArrowRight } from "@fortawesome/free-solid-svg-icons/faCircleArrowRight";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { config } from '@fortawesome/fontawesome-svg-core';
+import { useRouter } from "next/navigation";
+import { useMemo } from "react";
+import CallToAction from "@/portfolio/components/CallToAction";
+import { useLanguageStore } from "@/store/store";
 
 config.autoAddCss = false;
 
@@ -29,14 +29,14 @@ export default function RootPage() {
             />
 
             <p style={{ textAlign: "end" }}>
-              I went to Blekinge Institute of Technology for my education as a web developer
-              and I&apos;m currently working as Team Lead at{" "}
+              I went to Blekinge Institute of Technology for my education as a
+              web developer and I&apos;m currently working as Team Lead at{" "}
               <a href="https://www.surikat.se/">Surikat AB</a>.
             </p>
 
             <p>
-              Get <a href={myEmail}>in touch</a> if you have
-              any questions at all.
+              Get <a href={myEmail}>in touch</a> if you have any questions at
+              all.
             </p>
           </>
         );
@@ -44,7 +44,7 @@ export default function RootPage() {
       default: {
         return (
           <>
-            <p>Välkommen till min portfölj, mitt namn är Adam Esbjörnsson.</p>
+            <p>Välkommen till min portfolio, mitt namn är Adam Esbjörnsson.</p>
 
             <CallToAction
               label="Kolla in projekten"
