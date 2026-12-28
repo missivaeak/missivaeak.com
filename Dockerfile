@@ -14,4 +14,4 @@ COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3000
-CMD ["sh","-ec",": \"${JWT_SECRET:?Set JWT_SECRET}\"; exec node server.js"]
+CMD ["node", "server.js"]
