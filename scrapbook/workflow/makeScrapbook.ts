@@ -9,58 +9,61 @@ import makeGrid, { GridsOptions } from "./makeGrid";
 import makeSocket from "./makeSocket";
 
 export type Dimensions = {
-  width: number,
-  height: number
-}
-
-type MakeScrapbookProps = {
-  canvas: HTMLCanvasElement,
-  dimensions: Dimensions
+	width: number;
+	height: number;
 };
 
-export default function makeScrapbook({ canvas, dimensions }: MakeScrapbookProps) {
-  const bus: Bus = new EventEmitter();
-  const context = canvas.getContext('2d');
-  const gridOptions: GridsOptions = {
-    size: 1,
-    colour: "#000000",
-    thickness: 0.1,
-    axisThickness: 1,
-  }
+type MakeScrapbookProps = {
+	canvas: HTMLCanvasElement;
+	dimensions: Dimensions;
+};
 
-  assert(context);
+export default function makeScrapbook({
+	canvas,
+	dimensions,
+}: MakeScrapbookProps) {
+	const bus: Bus = new EventEmitter();
+	const context = canvas.getContext("2d");
+	const gridOptions: GridsOptions = {
+		size: 1,
+		colour: "#000000",
+		thickness: 0.1,
+		axisThickness: 1,
+	};
 
-  bus.on('withCanvas', (callback) => callback(canvas));
-  bus.on('withContext', (callback) => callback(context));
+	assert(context);
 
-  const world = makeWorld(bus);
-  const brush = makeBrush(bus);
-  const controls = makeControls(bus);
-  const view = makeView(bus);
-  const grid = makeGrid(bus, gridOptions);
-  const socket = makeSocket(bus);
+	bus.on("withCanvas", (callback) => callback(canvas));
+	bus.on("withContext", (callback) => callback(context));
 
-  /** Set up the canvas size and center the view */
-  canvas.width = dimensions.width;
-  canvas.height = dimensions.height;
-  bus.emit('pan', { x: canvas.width / 2, y: canvas.height / 2 });
+	const world = makeWorld(bus);
+	const brush = makeBrush(bus);
+	const controls = makeControls(bus);
+	const view = makeView(bus);
+	const grid = makeGrid(bus, gridOptions);
+	const socket = makeSocket(bus);
 
-  /** Should be called when the window size changes */
-  const resize = function (dimensions: Dimensions) {
-    canvas.width = dimensions.width;
-    canvas.height = dimensions.height;
-  };
+	/** Set up the canvas size and center the view */
+	canvas.width = dimensions.width;
+	canvas.height = dimensions.height;
+	bus.emit("pan", { x: canvas.width / 2, y: canvas.height / 2 });
 
-  const kill = function () {
-    socket.kill();
-    context.reset();
-    world.kill();
-    brush.kill();
-    view.kill();
-    grid.kill();
-    controls.kill();
-    bus.removeAllListeners();
-  }
+	/** Should be called when the window size changes */
+	const resize = function (dimensions: Dimensions) {
+		canvas.width = dimensions.width;
+		canvas.height = dimensions.height;
+	};
 
-  return { kill, bus, resize };
+	const kill = function () {
+		socket.kill();
+		context.reset();
+		world.kill();
+		brush.kill();
+		view.kill();
+		grid.kill();
+		controls.kill();
+		bus.removeAllListeners();
+	};
+
+	return { kill, bus, resize };
 }

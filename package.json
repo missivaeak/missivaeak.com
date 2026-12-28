@@ -1,43 +1,45 @@
 {
-  "name": "missivaeak.se-v2",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "@gsap/react": "^2.1.2",
-    "@tstelzer/zufall": "^1.2.0",
-    "@types/react-transition-group": "^4.4.12",
-    "gl-matrix": "^3.4.4",
-    "gsap": "^3.12.7",
-    "jsonwebtoken": "^9.0.2",
-    "next": "15.5.31",
-    "react": "19.0.9",
-    "react-dom": "19.0.9",
-    "react-transition-group": "^4.4.5",
-    "uuid": "^11.1.0",
-    "webgpu-utils": "^1.10.2",
-    "zustand": "^5.0.3"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@total-typescript/ts-reset": "^0.6.1",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@webgpu/types": "^0.1.60",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.31",
-    "postcss": "^8",
-    "raw-loader": "^4.0.2",
-    "sass": "^1.86.0",
-    "tailwindcss": "^3.4.1"
-  }
+	"name": "missivaeak.se-v2",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --turbopack",
+		"build": "next build",
+		"start": "next start",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"lint": "next lint"
+	},
+	"dependencies": {
+		"@fortawesome/free-solid-svg-icons": "^6.7.2",
+		"@fortawesome/react-fontawesome": "^0.2.2",
+		"@gsap/react": "^2.1.2",
+		"@tstelzer/zufall": "^1.2.0",
+		"@types/react-transition-group": "^4.4.12",
+		"gl-matrix": "^3.4.4",
+		"gsap": "^3.12.7",
+		"jsonwebtoken": "^9.0.2",
+		"next": "15.5.31",
+		"react": "19.0.9",
+		"react-dom": "19.0.9",
+		"react-transition-group": "^4.4.5",
+		"uuid": "^11.1.0",
+		"webgpu-utils": "^1.10.2",
+		"zustand": "^5.0.3"
+	},
+	"devDependencies": {
+		"@eslint/eslintrc": "^3",
+		"@total-typescript/ts-reset": "^0.6.1",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"@webgpu/types": "^0.1.60",
+		"eslint": "^9",
+		"eslint-config-next": "15.5.31",
+		"postcss": "^8",
+		"raw-loader": "^4.0.2",
+		"sass": "^1.86.0",
+		"tailwindcss": "^3.4.1"
+	}
 }

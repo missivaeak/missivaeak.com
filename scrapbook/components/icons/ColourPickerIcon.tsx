@@ -1,14 +1,16 @@
 type ColourPickerIconProps = {
-  colour: string;
-}
+	colour: string;
+};
 
 export default function ColourPickerIcon({ colour }: ColourPickerIconProps) {
-  return <div
-    className="colour-picker-icon"
-    style={{
-      background: colour
-    }}
-  >
-    &nbsp;
-  </div>
+	return (
+		<div
+			className="colour-picker-icon"
+			style={{
+				background: colour,
+			}}
+		>
+			&nbsp;
+		</div>
+	);
 }

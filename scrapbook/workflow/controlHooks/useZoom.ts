@@ -5,35 +5,46 @@ import { ZoomOptions } from "../makeView";
 import { Coordinates } from "@/scrapbook/types/Item";
 
 export default function useZoom(bus: Bus) {
-  const adjustZoom = function(adjustment: number, mouseCoords: Coordinates) {
-    bus.emit('withMouseToView', { x: mouseCoords.x, y: mouseCoords.y }, ({ x, y }) => {
-      bus.emit('withZoom', (zoomAmount) => {
-        const amount = Math.max(ZOOM_MIN, Math.min(zoomAmount + adjustment, ZOOM_MAX));
-        const zoomOptions: ZoomOptions = {
-          amount,
-          origin: { x, y }
-        };
-    
-        bus.emit('zoom', zoomOptions);
-      })
-    })
-  };
+	const adjustZoom = function (adjustment: number, mouseCoords: Coordinates) {
+		bus.emit(
+			"withMouseToView",
+			{ x: mouseCoords.x, y: mouseCoords.y },
+			({ x, y }) => {
+				bus.emit("withZoom", (zoomAmount) => {
+					const amount = Math.max(
+						ZOOM_MIN,
+						Math.min(zoomAmount + adjustment, ZOOM_MAX),
+					);
+					const zoomOptions: ZoomOptions = {
+						amount,
+						origin: { x, y },
+					};
 
-  const onControlDispatch: (...args: ControlDispatch) => void = function(key, controlState, event) {
-    if (key === 'Mwu') {
-      adjustZoom(ZOOM_SENSITIVITY * -1, { x: event.offsetX, y: event.offsetY });
-    }
+					bus.emit("zoom", zoomOptions);
+				});
+			},
+		);
+	};
 
-    if (key === 'Mwd') {
-      adjustZoom(ZOOM_SENSITIVITY, { x: event.offsetX, y: event.offsetY });
-    }
-  }
+	const onControlDispatch: (...args: ControlDispatch) => void = function (
+		key,
+		controlState,
+		event,
+	) {
+		if (key === "Mwu") {
+			adjustZoom(ZOOM_SENSITIVITY * -1, { x: event.offsetX, y: event.offsetY });
+		}
 
-  bus.on('controlDispatch', onControlDispatch);
+		if (key === "Mwd") {
+			adjustZoom(ZOOM_SENSITIVITY, { x: event.offsetX, y: event.offsetY });
+		}
+	};
 
-  const kill = function() {
-    bus.off('controlDispatch', onControlDispatch);
-  };
+	bus.on("controlDispatch", onControlDispatch);
 
-  return { kill };
+	const kill = function () {
+		bus.off("controlDispatch", onControlDispatch);
+	};
+
+	return { kill };
 }

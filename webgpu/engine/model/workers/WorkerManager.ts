@@ -4,9 +4,7 @@ import type { vec2, vec3 } from "gl-matrix";
 export default {
 	noiseWorkerWork(offset: vec2): Promise<Float32Array> {
 		// Create worker
-		const worker = new Worker(
-			new URL("./NoiseWorker.ts", import.meta.url)
-		);
+		const worker = new Worker(new URL("./NoiseWorker.ts", import.meta.url));
 
 		// Assign work
 		// const data = {
@@ -34,7 +32,8 @@ export default {
 	): Promise<{ triangles: Float32Array; points: vec3[][] }> {
 		// Create worker
 		const worker = new Worker(
-			new URL("./TerrainMeshWorker.ts", import.meta.url));
+			new URL("./TerrainMeshWorker.ts", import.meta.url),
+		);
 
 		// Assign work
 		const data = {

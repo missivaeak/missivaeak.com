@@ -168,6 +168,6 @@ const waterShader = `
 
     return texelColor;
   }
-`
+`;
 
 export default waterShader;

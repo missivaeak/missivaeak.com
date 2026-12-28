@@ -69,6 +69,6 @@ const shader = `
 
     return (vec4f(diffuseLight, 1.0) * textureSample(myTexture, mySampler, UV)) + vec4f(specularLight, 1.0);
   }
-`
+`;
 
 export default shader;

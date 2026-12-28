@@ -77,6 +77,6 @@ const uiShader = `
 
     return texelColor;
   }
-`
+`;
 
 export default uiShader;

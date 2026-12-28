@@ -10,44 +10,44 @@ import { ToolSelectorControls } from "./hooks/useToolSelectorControls";
 type ToolSelectorProps = Partial<ToolSelectorControls>;
 
 type Tool = {
-  component: FC;
-  type: ToolType;
+	component: FC;
+	type: ToolType;
 };
 
 export default function ToolSelector({
-  currentTool,
-  setCurrentTool,
+	currentTool,
+	setCurrentTool,
 }: ToolSelectorProps) {
-  const tools: Tool[] = [
-    {
-      component: DashedSquareIcon,
-      type: "select",
-    },
-    {
-      component: CircleIcon,
-      type: "drawCircle",
-    },
-    {
-      component: SquareIcon,
-      type: "drawRectangle",
-    },
-  ];
+	const tools: Tool[] = [
+		{
+			component: DashedSquareIcon,
+			type: "select",
+		},
+		{
+			component: CircleIcon,
+			type: "drawCircle",
+		},
+		{
+			component: SquareIcon,
+			type: "drawRectangle",
+		},
+	];
 
-  return (
-    <menu className="tool-selector">
-      <div className="tool-label">
-        <ToolsIcon />
-      </div>
-      {tools.map((tool, i) => (
-        <button
-          name={tool.type}
-          onClick={() => setCurrentTool?.(tool.type)}
-          key={i}
-          className={tool.type === currentTool ? "active" : ""}
-        >
-          <tool.component />
-        </button>
-      ))}
-    </menu>
-  );
+	return (
+		<menu className="tool-selector">
+			<div className="tool-label">
+				<ToolsIcon />
+			</div>
+			{tools.map((tool, i) => (
+				<button
+					name={tool.type}
+					onClick={() => setCurrentTool?.(tool.type)}
+					key={i}
+					className={tool.type === currentTool ? "active" : ""}
+				>
+					<tool.component />
+				</button>
+			))}
+		</menu>
+	);
 }

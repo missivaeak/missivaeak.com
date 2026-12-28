@@ -44,6 +44,6 @@ const skyShader = `
 
     return textureSample(skyTexture, skySampler, rotationMatrix * direction);
   }
-`
+`;
 
 export default skyShader;
